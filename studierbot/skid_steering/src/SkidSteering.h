@@ -24,8 +24,10 @@ struct ChassisParams
   float wheelDiameter;
   WheelParams frontLeft;
   WheelParams frontRight;
-  WheelParams centerLeft;
-  WheelParams centerRight;
+  WheelParams centerFrontLeft;
+  WheelParams centerFrontRight;
+  WheelParams centerRearLeft;
+  WheelParams centerRearRight;
   WheelParams rearLeft;
   WheelParams rearRight;
   int   direction;
@@ -39,14 +41,19 @@ struct ChassisParams
     frontLeft.channel   = 0;
     frontRight.id       = 0;
     frontRight.channel  = 0;
-    centerLeft.id       = 0;
-    centerLeft.channel  = 0;
-    centerRight.id      = 0;
-    centerRight.channel = 0;
+    centerFrontLeft.id       = 0;
+    centerFrontLeft.channel  = 0;
+    centerFrontRight.id      = 0;
+    centerFrontRight.channel = 0;
+    centerRearLeft.id       = 0;
+    centerRearLeft.channel  = 0;
+    centerRearRight.id      = 0;
+    centerRearRight.channel = 0;
     rearLeft.id         = 0;
     rearLeft.channel    = 0;
     rearRight.id        = 0;
     rearRight.channel   = 0;
+
     direction           = 0;
   }
 };
@@ -117,12 +124,16 @@ private:
   ros::Subscriber        _velSub;
 
   ChassisParams          _chassisParams;
-  MotorControllerCAN*    _mc[3];
+  MotorControllerCAN*    _mc[4];
   AddonShieldCAN*        _addon;
 
   float                  _vl, _vr;
   unsigned int           _fireButton;
   float                  _cooliehatLR;
+
+  //status of the MotorControllers false -> Controllers disabled
+  bool			  _status;
+  bool 		  _statusPrinted;
 
   // maximum velocity [m/s]
   float                  _vMax;

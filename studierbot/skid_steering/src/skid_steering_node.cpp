@@ -22,18 +22,22 @@ int main(int argc, char** argv)
   nh.param("chFrontLeft",    chassisParams.frontLeft.channel,   0);
   nh.param("idFrontRight",   chassisParams.frontRight.id,       0);
   nh.param("chFrontRight",   chassisParams.frontRight.channel,  1);
-  nh.param("idCenterLeft",   chassisParams.centerLeft.id,       1);
-  nh.param("chCenterLeft",   chassisParams.centerLeft.channel,  0);
-  nh.param("idCenterRight",  chassisParams.centerRight.id,      1);
-  nh.param("chCenterRight",  chassisParams.centerRight.channel, 1);
+  nh.param("idCenterFrontLeft",   chassisParams.centerFrontLeft.id,       1);
+  nh.param("chCenterFrontLeft",   chassisParams.centerFrontLeft.channel,  0);
+  nh.param("idCenterFrontRight",  chassisParams.centerFrontRight.id,      1);
+  nh.param("chCenterFrontRight",  chassisParams.centerFrontRight.channel, 1);
+  nh.param("idCenterRearLeft",   chassisParams.centerRearLeft.id,       1);
+  nh.param("chCenterRearLeft",   chassisParams.centerRearLeft.channel,  0);
+  nh.param("idCenterRearRight",  chassisParams.centerRearRight.id,      1);
+  nh.param("chCenterRearRight",  chassisParams.centerRearRight.channel, 1);
   nh.param("idRearLeft",     chassisParams.rearLeft.id,         2);
   nh.param("chRearLeft",     chassisParams.rearLeft.channel,    0);
   nh.param("idRearRight",    chassisParams.rearRight.id,        2);
   nh.param("chRearRight",    chassisParams.rearRight.channel,   1);
-  nh.param("direction",      chassisParams.direction,           1);
+  nh.param("direction",      chassisParams.direction,          -1);
   nh.param("canInterface",   canInterface,                      std::string("slcan0"));
   nh.param("gearRatio",      motorParams.gearRatio,             131.f);
-  nh.param("encoderRatio",   motorParams.encoderRatio,          64.f);
+  nh.param("encoderRatio",   motorParams.encoderRatio,          64.f);  // müsste eigentlich 4096 sein
   nh.param("rpmMax",         motorParams.rpmMax,                80.f);
   nh.param("frequencyScale", frequencyScale,                    32);
   nh.param("maxPulseWidth",  maxPulseWidth,                     63);
@@ -42,6 +46,7 @@ int main(int argc, char** argv)
   nh.param("ki",             motorParams.ki,                    0.f);
   nh.param("kd",             motorParams.kd,                    0.f);
   nh.param("antiWindup",     motorParams.antiWindup,            1);
+  nh.param("invertEnc",      motorParams.invertEnc,             0);
 
   if(maxPulseWidth<0)   maxPulseWidth = 0;
   if(maxPulseWidth>127) maxPulseWidth = 127;

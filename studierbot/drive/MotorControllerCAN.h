@@ -43,7 +43,7 @@ struct MotorParams
     ki             = 0.f;
     kd             = 0.f;
     antiWindup     = 1;
-    invertEnc      = 0;
+    invertEnc      = 1;
   }
 
   /**

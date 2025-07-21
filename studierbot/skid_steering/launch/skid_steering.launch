@@ -24,32 +24,45 @@
          <param name="rpmMax"        value="80.0"/> -->
     
     <!-- 99:1 Metal Gearmotor 25Dx54L mm MP 12V with 48 CPR Encoder -->
-         <param name="gearRatio"     value="99.0"/>
+         <!-- <param name="gearRatio"     value="99.0"/>
          <param name="encoderRatio"  value="48.0"/>
-         <param name="rpmMax"        value="100.0"/>
+         <param name="rpmMax"        value="100.0"/> -->
     
     <!-- Nexus DC Motor 16002, Faulhaber 2342G012CR, 64:1 -->
     <!-- <param name="gearRatio"     value="64.0"/>
          <param name="encoderRatio"  value="48.0"/>
          <param name="rpmMax"        value="120.0"/> -->
-    
+     
+     <!-- Faulhaber-->
+     <!-- Nexus DC Motor 16002, Faulhaber 2342G012CR, 64:1 -->
+     <param name="gearRatio"     value="86.0"/>
+     <param name="encoderRatio"  value="2048.0"/>
+     <param name="rpmMax"        value="120.0"/>
+
+
     <!-- Channel assignment to motor mounting -->
-    <param name="idFrontLeft"   value="2"/>
-    <param name="chFrontLeft"   value="1"/>
-    <param name="idFrontRight"  value="2"/>
-    <param name="chFrontRight"  value="0"/>
-    <param name="idCenterLeft"  value="1"/>
-    <param name="chCenterLeft"  value="1"/>
-    <param name="idCenterRight" value="1"/>
-    <param name="chCenterRight" value="0"/>
-    <param name="idRearLeft"    value="0"/>
-    <param name="chRearLeft"    value="1"/>
-    <param name="idRearRight"   value="0"/>
-    <param name="chRearRight"   value="0"/>
+    <param name="idFrontLeft"   value="0"/> <!-- JA-->
+    <param name="chFrontLeft"   value ="1"/> <!-- JA-->
+    <param name="idFrontRight"  value="3"/> <!-- JA-->
+    <param name="chFrontRight"  value="1"/> <!-- JA-->
+    <param name="idCenterFrontLeft"  value="1"/>  <!-- JA-->
+    <param name="chCenterFrontLeft"  value="1"/>  <!-- JA-->
+    <param name="idCenterFrontRight" value="2"/> <!-- JA-->
+    <param name="chCenterFrontRight" value="1"/> <!-- JA-->
+    <param name="idCenterRearLeft"  value="1"/> <!-- JA-->
+    <param name="chCenterRearLeft"  value="0"/> <!-- JA-->
+    <param name="idCenterRearRight" value="2"/> <!-- JA-->
+    <param name="chCenterRearRight" value="0"/> <!-- JA-->
+    <param name="idRearLeft"    value="0"/> <!-- JA-->
+    <param name="chRearLeft"    value="0"/> <!-- JA-->
+    <param name="idRearRight"   value="3"/> <!-- JA-->
+    <param name="chRearRight"   value="0"/> <!-- JA-->
     
     <!-- Polarity parameter, accepted values are 1 and -1. -->
     <!-- With this parameter the direction of rotation can be reversed -->  
-    <param name="direction"     value="-1"/>
+    <param name="direction"     value="1"/>
+    <param name="invertEnc" value="1"/>
+    
     
     <!-- PID controller parameters -->
     <param name="kp"            value="3.0"/>

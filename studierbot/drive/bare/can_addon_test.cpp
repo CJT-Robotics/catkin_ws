@@ -25,6 +25,8 @@ int main(int argc, char* argv[])
   shield.enable(3);
   shield.enable(4);
 
+  shield.disable12V();
+
   // Voltage threshold (automatic switch-off)
   shield.setThreshold(2, 8.f);
   shield.setThreshold(3, 13.f);
@@ -49,7 +51,10 @@ int main(int argc, char* argv[])
   }
 
   shield.disable(2);
+  shield.disable(5);
+  shield.disable(1);
   shield.disable(3);
   can.stopListener();
+
 
 }

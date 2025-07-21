@@ -34,7 +34,7 @@ void setRPM(MotorControllerCAN* mc, float val)
   }
 }
 
-#define _INSTANCES 2
+#define _INSTANCES 4
 int main(int argc, char* argv[])
 {
   MotorParams motorParams;
@@ -42,15 +42,15 @@ int main(int argc, char* argv[])
   motorParams.inputWeight    = 0.8f;  // Smoothing parameter for input values: smoothVal = inputWeight x prevVal + (1.f-inputWeight) x newVal
   motorParams.maxPulseWidth  = 127;   // Set maxPulse to 127 to apply full power
   motorParams.timeout        = 300;
-  motorParams.gearRatio      = 250.f;
-  motorParams.encoderRatio   = 48.f;
-  motorParams.rpmMax         = 100;
+  motorParams.gearRatio      = 86.f;
+  motorParams.encoderRatio   = 2048.f;
+  motorParams.rpmMax         = 1000;
   motorParams.responseMode   = CAN_RESPONSE_RPM;
   motorParams.kp             = 2.f;
   motorParams.ki             = 1000.f;
   motorParams.kd             = 0.f;
   motorParams.antiWindup     = 1;
-  motorParams.invertEnc      = 1;
+  motorParams.invertEnc      = 0;
 
   SocketCAN can(std::string("slcan0"));
   can.startListener();

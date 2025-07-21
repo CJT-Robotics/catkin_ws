@@ -1,0 +1,8 @@
+prefix=/home/cjt/catkin_ws/install
+
+Name: skid_steering
+Description: Description of skid_steering
+Version: 0.0.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: joy roscpp
