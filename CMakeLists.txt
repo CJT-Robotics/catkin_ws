@@ -10,8 +10,14 @@ project(udp_cam)
 find_package(catkin REQUIRED COMPONENTS
   cv_bridge
   rospy
+  roscpp
   sensor_msgs
 )
+
+find_package(PkgConfig REQUIRED)
+find_package(OpenCV REQUIRED)
+include_directories(${OpenCV_INCLUDE_DIRS})
+pkg_check_modules(GST REQUIRED gstreamer-1.0>=1.0 gstreamer-app-1.0>=1.0 gstreamer-video-1.0>=1.0)
 
 ## System dependencies are found with CMake's conventions
 # find_package(Boost REQUIRED COMPONENTS system)
@@ -118,6 +124,7 @@ catkin_package(
 include_directories(
 # include
   ${catkin_INCLUDE_DIRS}
+  ${GST_INCLUDE_DIRS}
 )
 
 ## Declare a C++ library
@@ -129,11 +136,16 @@ include_directories(
 ## as an example, code may need to be generated before libraries
 ## either from message generation or dynamic reconfigure
 # add_dependencies(${PROJECT_NAME} ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+#add_dependencies(udp_mpegts_h264_to_image_cpp ${catkin_EXPORTED_TARGETS})
+
 
 ## Declare a C++ executable
 ## With catkin_make all packages are built within a single CMake context
 ## The recommended prefix ensures that target names across packages don't collide
 # add_executable(${PROJECT_NAME}_node src/udp_cam_node.cpp)
+add_executable(udp_mpegts_h264_to_image_cpp src/udp_mpegts_h264_to_image_node.cpp)
+add_dependencies(udp_mpegts_h264_to_image_cpp ${catkin_EXPORTED_TARGETS})
+
 
 ## Rename C++ executable without prefix
 ## The above recommended prefix causes long target names, the following renames the
@@ -149,7 +161,13 @@ include_directories(
 # target_link_libraries(${PROJECT_NAME}_node
 #   ${catkin_LIBRARIES}
 # )
+target_link_libraries(udp_mpegts_h264_to_image_cpp ${catkin_LIBRARIES} ${GST_LIBRARIES})
+target_compile_options(udp_mpegts_h264_to_image_cpp PRIVATE ${GST_CFLAGS_OTHER})
 
+add_executable(udp_mpegts_h264_to_compressed_cpp src/udp_mpegts_h264_to_compressed_node.cpp)
+add_dependencies(udp_mpegts_h264_to_compressed_cpp ${catkin_EXPORTED_TARGETS})
+target_link_libraries(udp_mpegts_h264_to_compressed_cpp ${catkin_LIBRARIES} ${GST_LIBRARIES} ${OpenCV_LIBRARIES})
+target_compile_options(udp_mpegts_h264_to_compressed_cpp PRIVATE ${GST_CFLAGS_OTHER})
 #############
 ## Install ##
 #############
