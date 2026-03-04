@@ -1,0 +1,1 @@
+ffmpeg -f dshow -video_size 640x480 -framerate 30 -i video="Webcam C170" -an -c:v libx264 -preset ultrafast -tune zerolatency -crf 28 -bf 0 -g 2 -keyint_min 2 -sc_threshold 0 -pix_fmt yuv420p -f mpegts -muxdelay 0 -muxpreload 0 udp://192.168.178.135:5000
