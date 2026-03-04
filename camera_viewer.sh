@@ -1,11 +1,10 @@
 #! /bin/bash
 
 ffplay -loglevel debug \
--fflags nobuffer+discardcorrupt \
+-fflags nobuffer+discardcorrupt+flush_packets \
 -flags low_delay \
 -framedrop \
--strict experimental \
+-sync ext \
 -probesize 32 \
 -analyzeduration 0 \
--sync video \
-"udp://0.0.0.0:5000?fifo_size=1000000&overrun_nonfatal=1"
+"udp://0.0.0.0:5000?overrun_nonfatal=1&buffer_size=10485760"
