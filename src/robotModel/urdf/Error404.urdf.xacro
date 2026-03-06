@@ -1,0 +1,113 @@
+<?xml version="1.0"?>
+<robot name="Error404" xmlns:xacro="http://ros.org/wiki/xacro">
+
+    <material name="black">
+        <color rgba="0 0 0 1"/>
+    </material>
+
+    <material name="metal">
+        <color rgba="0.8 0.8 0.8 1"/>
+    </material>
+
+    <material name="red">
+        <color rgba="0.8 0 0 1"/>
+    </material>
+
+    <xacro:macro name="QL" params="name filename rot_offset x_offset y_offset">
+        <link name="QL_${name}_U">
+            <visual>
+                <origin xyz="-0.1 0.007 -0.007" rpy="0 0 -1.570"/>
+
+                <geometry>
+                    <mesh filename="package://robotModel/meshes/QL_${filename}_U.stl"/>
+                </geometry>
+                <material name="black"/>
+            </visual>
+        </link>
+
+        <link name="QL_${name}_O">
+            <visual>
+                <origin rpy="0 0 -1.570" xyz="-0.1 0.007 -0.0685"/>
+
+                <geometry>
+                    <mesh filename="package://robotModel/meshes/QL_${filename}_O.stl"/>
+                </geometry>
+                <material name="black"/>
+            </visual>
+        </link>
+
+        <link name="Klammer_${name}">
+            <visual>
+                <origin rpy="0 0 0" xyz="0 -0.038 0.0225"/>
+
+                <geometry>
+                    <mesh filename="package://robotModel/meshes/Motorklammer.stl"/>
+                </geometry>
+                <material name="red"/>
+            </visual>
+        </link>
+
+        <link name="Rad_${name}">
+            <visual>
+                <origin rpy="0 0 1.570" xyz="0 0 0"/>
+
+                <geometry>
+                    <mesh filename="package://robotModel/meshes/Rad.stl"/>
+                </geometry>
+                <material name="black"/>
+            </visual>
+        </link>
+
+        <joint name="QL_${name}" type="revolute">
+            <limit lower="-0.3" upper="0.307" effort="10" velocity="5"/>
+            <parent link ="phidget_link"/>
+            <child link = "QL_${name}_U"/>
+            <origin xyz="${x_offset} ${y_offset} 0.058" rpy="0.3 0 ${rot_offset}"/>
+            <axis xyz="1 0 0"/>
+        </joint>
+
+        <joint name="QL_${name}_O" type="continuous">
+            <parent link ="phidget_link"/>
+            <child link = "QL_${name}_O"/>
+            <origin xyz="${x_offset} ${y_offset} 0.1215" rpy="0.3 0 ${rot_offset}"/>
+            <axis xyz="1 0 0"/>
+            <mimic joint="QL_${name}"/>
+        </joint>
+
+        <joint name="Klammer_${name}" type="continuous">
+            <parent link="QL_${name}_U"/>
+            <child link="Klammer_${name}"/>
+            <axis xyz="1 0 0 "/>
+            <origin xyz="0 -0.1685 0" rpy="-0.3 0 0"/>
+            <mimic joint="QL_${name}" multiplier="-1"/>
+        </joint>
+
+        <joint name="Rad_${name}" type="fixed">
+            <parent link="Klammer_${name}"/>
+            <child link="Rad_${name}"/>
+            <origin xyz="0 -0.0735 0.0225" rpy="0 0 0"/>
+        </joint>
+    </xacro:macro>
+
+    <link name="phidget_link">
+        <visual>
+            <origin rpy="0.0 0 0" xyz="0 0 0"/>
+
+            <geometry>
+                <mesh filename="package://robotModel/meshes/robot_base.stl" scale="0.001 0.001 0.001"/>
+            </geometry>
+            <material name="metal"/>
+        </visual>
+    </link>
+
+    <xacro:QL name="VRM" filename="M" rot_offset="0" x_offset="0.1" y_offset="-0.082" />
+    <xacro:QL name="VLM" filename="M" rot_offset="3.1415" x_offset="0.1" y_offset="0.082" />
+    <xacro:QL name="HRM" filename="M" rot_offset="0" x_offset="-0.1" y_offset="-0.082" />
+    <xacro:QL name="HLM" filename="M" rot_offset="3.1415" x_offset="-0.1" y_offset="0.082" />
+
+    <xacro:QL name="VL" filename="VL" rot_offset="3.1415" x_offset="0.3" y_offset="0.082"/>
+    <xacro:QL name="HR" filename="VL" rot_offset="0" x_offset="-0.3" y_offset="-0.082"/>
+    <xacro:QL name="VR" filename="VR" rot_offset="0" x_offset="0.3" y_offset="-0.082"/>
+    <xacro:QL name="HL" filename="VR" rot_offset="3.1415" x_offset="-0.3" y_offset="0.082"/>
+
+</robot>

@@ -1,0 +1,20 @@
+<launch>
+
+  <arg name="model" default="$(find robotModel)/urdf/Error404.urdf.xacro"/>
+  <arg name="gui" default="false" />
+  <arg name="rviz_en" default="false"/>
+  <arg name="rvizconfig" default="$(find robotModel)/rviz/urdf.rviz" />
+
+  <param name="robot_description" command="$(find xacro)/xacro $(arg model)" />
+
+  <node if="$(arg gui)" name="joint_state_publisher" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui" />
+  <node unless="$(arg gui)" name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" />
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+  <node if="$(arg rviz_en)" name="rviz" pkg="rviz" type="rviz" args="-d $(arg rvizconfig)" required="true" />
+
+  <!-- <node pkg="robotModel" type="wheel_tf_broadcaster.py" name="wheel_tf_broadcaster" output="screen"/> -->
+  
+  <node pkg="robotModel" type="phidget_tf.py" name="phidget_imu_tf" output="screen"/>
+  <node pkg="robotModel" type="tf_manager.py" name="tf_manager" output="screen"/>
+
+</launch>

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>robotModel</name>
+  <version>0.0.0</version>
+  <description>The robotModel package</description>
+
+  <maintainer email="philipp@todo.todo">philipp</maintainer>
+
+  <license>TODO</license>
+
+  <depend>rospy</depend>
+  <depend>tf</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <export>
+
+  </export>
+</package>
