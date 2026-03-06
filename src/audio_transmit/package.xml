@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>audio_transmit</name>
+  <version>0.0.1</version>
+  <description>Launch package for audio transmission</description>
+
+  <maintainer email="rrl@cjt-robotics.de">CJT-Robotics</maintainer>
+  <license>UNLICENSED</license>
+  <author email="markus.peltsarszky@gmail.com">Markus Peltsarszky</author>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <export>
+  </export>
+</package>

@@ -1,0 +1,16 @@
+<launch>
+  <group ns="namespace">
+    <node name="audio_player" pkg="audio_play" type="audio_play" output="screen">
+      <param name="format" value="mp3" />
+      <remap from="audio" to="audio_arm" />
+      
+      <!-- <param name="device" value="hw:0,0" /> -->
+    </node>
+
+    <node name="audio_recorder" pkg="audio_capture" type="audio_capture" output="screen">
+      <param name="format" value="mp3" />
+      <param name="dst" value="$(find audio_transmit)/recordings/audio_$(anon recording).mp3"/>
+      <remap from="audio" to="audio_arm" />
+    </node>
+  </group>
+</launch>
