@@ -1,0 +1,296 @@
+Panels:
+  - Class: rviz/Displays
+    Help Height: 70
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /Global Options1
+        - /RobotModel1
+        - /TF1
+      Splitter Ratio: 0.5
+    Tree Height: 427
+  - Class: rviz/Views
+    Expanded:
+      - /Current View1
+    Name: Views
+    Splitter Ratio: 0.5
+Preferences:
+  PromptSaveOnExit: true
+Toolbars:
+  toolButtonStyle: 2
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 0.5
+      Cell Size: 1
+      Class: rviz/Grid
+      Color: 160; 160; 164
+      Enabled: true
+      Line Style:
+        Line Width: 0.029999999329447746
+        Value: Lines
+      Name: Grid
+      Normal Cell Count: 0
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Plane: XY
+      Plane Cell Count: 10
+      Reference Frame: <Fixed Frame>
+      Value: true
+    - Alpha: 1
+      Class: rviz/RobotModel
+      Collision Enabled: false
+      Enabled: true
+      Links:
+        All Links Enabled: true
+        Expand Joint Details: false
+        Expand Link Details: false
+        Expand Tree: false
+        Klammer_HLM:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        Klammer_HRM:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        Klammer_VL:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        Klammer_VLM:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        Klammer_VRM:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        Link Tree Style: Links in Alphabetic Order
+        QL_HLM_O:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        QL_HLM_U:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        QL_HRM_O:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        QL_HRM_U:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        QL_VLM_O:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        QL_VLM_U:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        QL_VL_O:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        QL_VL_U:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        QL_VRM_O:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        QL_VRM_U:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        Rad_HLM:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        Rad_HRM:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        Rad_VL:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        Rad_VLM:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        Rad_VRM:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+      Name: RobotModel
+      Robot Description: robot_description
+      TF Prefix: ""
+      Update Interval: 0
+      Value: true
+      Visual Enabled: true
+    - Class: rviz/TF
+      Enabled: true
+      Filter (blacklist): ""
+      Filter (whitelist): ""
+      Frame Timeout: 15
+      Frames:
+        All Enabled: true
+        Klammer_HLM:
+          Value: true
+        Klammer_HRM:
+          Value: true
+        Klammer_VL:
+          Value: true
+        Klammer_VLM:
+          Value: true
+        Klammer_VRM:
+          Value: true
+        QL_HLM_O:
+          Value: true
+        QL_HLM_U:
+          Value: true
+        QL_HRM_O:
+          Value: true
+        QL_HRM_U:
+          Value: true
+        QL_VLM_O:
+          Value: true
+        QL_VLM_U:
+          Value: true
+        QL_VL_O:
+          Value: true
+        QL_VL_U:
+          Value: true
+        QL_VRM_O:
+          Value: true
+        QL_VRM_U:
+          Value: true
+        Rad_HLM:
+          Value: true
+        Rad_HRM:
+          Value: true
+        Rad_VL:
+          Value: true
+        Rad_VLM:
+          Value: true
+        Rad_VRM:
+          Value: true
+        base_link:
+          Value: true
+      Marker Alpha: 1
+      Marker Scale: 0.30000001192092896
+      Name: TF
+      Show Arrows: true
+      Show Axes: true
+      Show Names: true
+      Tree:
+        base_link:
+          QL_HLM_O:
+            {}
+          QL_HLM_U:
+            Klammer_HLM:
+              Rad_HLM:
+                {}
+          QL_HRM_O:
+            {}
+          QL_HRM_U:
+            Klammer_HRM:
+              Rad_HRM:
+                {}
+          QL_VLM_O:
+            {}
+          QL_VLM_U:
+            Klammer_VLM:
+              Rad_VLM:
+                {}
+          QL_VL_O:
+            {}
+          QL_VL_U:
+            Klammer_VL:
+              Rad_VL:
+                {}
+          QL_VRM_O:
+            {}
+          QL_VRM_U:
+            Klammer_VRM:
+              Rad_VRM:
+                {}
+      Update Interval: 0
+      Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Default Light: true
+    Fixed Frame: base_link
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz/MoveCamera
+  Value: true
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 0.8120577335357666
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.05999999865889549
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Field of View: 0.7853981852531433
+      Focal Point:
+        X: -0.09395034611225128
+        Y: -0.1254003345966339
+        Z: 0.03673944249749184
+      Focal Shape Fixed Size: true
+      Focal Shape Size: 0.05000000074505806
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.009999999776482582
+      Pitch: 0.014798148535192013
+      Target Frame: <Fixed Frame>
+      Yaw: 4.784956932067871
+    Saved: ~
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 1016
+  Hide Left Dock: false
+  Hide Right Dock: false
+  QMainWindow State: 000000ff00000000fd0000000100000000000001580000039efc0200000002fb000000100044006900730070006c006100790073010000003d0000022e000000c900fffffffb0000000a0056006900650077007301000002710000016a000000a400ffffff000005e20000039e00000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  Views:
+    collapsed: false
+  Width: 1856
+  X: 64
+  Y: 27
