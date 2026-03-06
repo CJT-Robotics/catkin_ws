@@ -1,0 +1,4 @@
+[submodule "src/audio_transmit"]
+	path = src/audio_transmit
+	url = git@github.com:CJT-Robotics/audio_transmit.git
+	branch = operator
