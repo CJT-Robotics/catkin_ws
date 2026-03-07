@@ -6,6 +6,7 @@ use to stream the camera from the robot to the operator
 ### usage examples
 
 ./camera_stream.sh -i 192.168.1.122 -d /dev/video0 --crf 18 --maxrate 4M --bufsize 4M
+
 ./camera_stream.sh -p 5001 -d /dev/video2
 
 ./camera_stream.sh --help
