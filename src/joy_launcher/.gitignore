@@ -1,0 +1,46 @@
+
+# catkin build artifacts
+
+build/
+devel/
+install/
+logs/
+
+# catkin tools metadata
+
+.catkin_tools/
+
+# ROS generated files
+
+*.pyc
+**pycache**/
+*.pyo
+
+# Environment / setup files generated locally
+
+.env
+*.env
+
+# Editor / IDE
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+
+.DS_Store
+Thumbs.db
+
+# Temporary files
+
+*.log
+*.tmp
+
+# CMake artifacts
+
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
