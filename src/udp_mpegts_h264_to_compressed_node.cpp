@@ -15,7 +15,10 @@
 #include <gst/video/video.h>
 
 static std::atomic<bool> g_stop{false};
-static void sigintHandler(int) { g_stop = true; }
+static void sigintHandler(int) {
+  g_stop = true;
+  ros::shutdown();
+}
 
 static void drainBus(GstBus* bus) {
   while (true) {
@@ -113,8 +116,14 @@ int main(int argc, char** argv) {
   while (ros::ok() && !g_stop) {
     drainBus(bus);
 
-    GstSample* sample = gst_app_sink_pull_sample(appsink);
-    if (!sample) continue;
+    GstSample* sample = gst_app_sink_try_pull_sample(appsink, 100 * GST_MSECOND);
+    if (!sample) {
+      if (gst_app_sink_is_eos(appsink)) {
+        ROS_INFO("Appsink reached EOS, stopping.");
+        break;
+      }
+      continue;
+    }
 
     GstCaps* caps = gst_sample_get_caps(sample);
     GstBuffer* buffer = gst_sample_get_buffer(sample);
