@@ -1,0 +1,21 @@
+name: spacemouse-build
+
+on:
+  - push
+
+jobs:
+  build:
+    runs-on: ubuntu-20.04
+    container:
+      image: ros:noetic-perception
+    steps:
+    - uses: actions/checkout@v2
+    - name: Build package
+      run: |
+        mkdir -p ~/catkin_ws/src
+        cd ~/catkin_ws/src
+        ln -s $GITHUB_WORKSPACE .
+        cd ~/catkin_ws
+        apt update && apt install python3-catkin-tools spacenavd libspnav-dev ros-$ROS_DISTRO-roslint -y && rm -rf /var/lib/apt/lists/*
+        bash -c 'source /opt/ros/$ROS_DISTRO/setup.bash; \
+        catkin build'
