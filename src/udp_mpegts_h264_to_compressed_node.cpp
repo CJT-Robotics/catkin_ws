@@ -113,6 +113,10 @@ int main(int argc, char** argv) {
   // JPEG params
   std::vector<int> params = {cv::IMWRITE_JPEG_QUALITY, jpeg_quality};
 
+  // --- Option A: periodic "receiving" prints (throttled) ---
+  uint64_t rx_frames = 0;
+  ros::Time last_rx = ros::Time(0);
+
   while (ros::ok() && !g_stop) {
     drainBus(bus);
 
@@ -124,6 +128,13 @@ int main(int argc, char** argv) {
       }
       continue;
     }
+
+    // We received a sample: update counters and print (throttled)
+    rx_frames++;
+    last_rx = ros::Time::now();
+    ROS_INFO_THROTTLE(1.0, "Receiving video: frames=%lu (last_rx=%.3f)",
+                      static_cast<unsigned long>(rx_frames),
+                      last_rx.toSec());
 
     GstCaps* caps = gst_sample_get_caps(sample);
     GstBuffer* buffer = gst_sample_get_buffer(sample);
