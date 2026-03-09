@@ -1,3 +1,0 @@
-[submodule "src/cv_bundle/cv_april_detector"]
-	path = src/cv_bundle/cv_april_detector
-	url = git@github.com:marpelt/cv_april_detector.git
