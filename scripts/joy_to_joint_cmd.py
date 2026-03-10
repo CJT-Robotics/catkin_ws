@@ -6,26 +6,26 @@ from std_msgs.msg import Float64
 class JoyToJointCmd:
     def __init__(self):
         # Parameters (override via rosparam / launch)
-        self.joint0_topic = rospy.get_param("~joint0_command_topic", "/joint_0_position_controller/command")
-        self.joint1_topic = rospy.get_param("~joint1_command_topic", "/joint_1_position_controller/command")
+        self.joint0_topic = rospy.get_param("~joint0_command_topic", "/cjt/arm_control/joint_0_position_controller/command")
+        self.joint1_topic = rospy.get_param("~joint1_command_topic", "/cjt/arm_control/joint_1_position_controller/command")
 
         # Which joystick axes control joint0 and joint1
-        self.axis_joint0 = rospy.get_param("~axis_joint0", 0)  # left stick horizontal, often 0
-        self.axis_joint1 = rospy.get_param("~axis_joint1", 1)  # left stick vertical, often 1 (may be inverted)
+        self.axis_joint0 = rospy.get_param("~axis_joint0", 4)  # left stick horizontal, often 0
+        self.axis_joint1 = rospy.get_param("~axis_joint1", 5)  # left stick vertical, often 1 (may be inverted)
 
         # Scaling: how fast we move (rad/s if your controllers expect radians)
         self.speed = rospy.get_param("~speed", 0.8)
 
         # Limits (radians). Tune to your hardware.
-        self.joint0_min = rospy.get_param("~joint0_min", -1.57)
-        self.joint0_max = rospy.get_param("~joint0_max",  1.57)
-        self.joint1_min = rospy.get_param("~joint1_min", -1.57)
-        self.joint1_max = rospy.get_param("~joint1_max",  1.57)
+        self.joint0_min = rospy.get_param("~joint0_min", 0)
+        self.joint0_max = rospy.get_param("~joint0_max",  3.2)
+        self.joint1_min = rospy.get_param("~joint1_min", 0.3)
+        self.joint1_max = rospy.get_param("~joint1_max",  2.5)
 
         # Publish rate and state
         self.rate_hz = rospy.get_param("~rate_hz", 50.0)
         self.j0 = rospy.get_param("~joint0_start", 0.0)
-        self.j1 = rospy.get_param("~joint1_start", 0.0)
+        self.j1 = rospy.get_param("~joint1_start", 1.83)
 
         # Deadband for joystick noise
         self.deadband = rospy.get_param("~deadband", 0.05)
@@ -53,7 +53,7 @@ class JoyToJointCmd:
             return
 
         self.a0 = msg.axes[self.axis_joint0]
-        self.a1 = msg.axes[self.axis_joint1]
+        self.a1 = -msg.axes[self.axis_joint1]
 
         # Apply deadband
         if abs(self.a0) < self.deadband:
