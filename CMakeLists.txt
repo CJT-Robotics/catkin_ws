@@ -143,8 +143,6 @@ include_directories(
 ## With catkin_make all packages are built within a single CMake context
 ## The recommended prefix ensures that target names across packages don't collide
 # add_executable(${PROJECT_NAME}_node src/udp_cam_node.cpp)
-add_executable(udp_mpegts_h264_to_image_cpp src/udp_mpegts_h264_to_image_node.cpp)
-add_dependencies(udp_mpegts_h264_to_image_cpp ${catkin_EXPORTED_TARGETS})
 
 
 ## Rename C++ executable without prefix
@@ -161,9 +159,6 @@ add_dependencies(udp_mpegts_h264_to_image_cpp ${catkin_EXPORTED_TARGETS})
 # target_link_libraries(${PROJECT_NAME}_node
 #   ${catkin_LIBRARIES}
 # )
-target_link_libraries(udp_mpegts_h264_to_image_cpp ${catkin_LIBRARIES} ${GST_LIBRARIES})
-target_compile_options(udp_mpegts_h264_to_image_cpp PRIVATE ${GST_CFLAGS_OTHER})
-
 add_executable(udp_mpegts_h264_to_compressed_cpp src/udp_mpegts_h264_to_compressed_node.cpp)
 add_dependencies(udp_mpegts_h264_to_compressed_cpp ${catkin_EXPORTED_TARGETS})
 target_link_libraries(udp_mpegts_h264_to_compressed_cpp ${catkin_LIBRARIES} ${GST_LIBRARIES} ${OpenCV_LIBRARIES})
@@ -177,10 +172,10 @@ target_compile_options(udp_mpegts_h264_to_compressed_cpp PRIVATE ${GST_CFLAGS_OT
 
 ## Mark executable scripts (Python etc.) for installation
 ## in contrast to setup.py, you can choose the destination
- catkin_install_python(PROGRAMS
-   scripts/udp_mpegts_h264_to_image.py
-   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
- )
+# catkin_install_python(PROGRAMS
+#   scripts/udp_mpegts_h264_to_image.py
+#   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+# )
 
 ## Mark executables for installation
 ## See http://docs.ros.org/melodic/api/catkin/html/howto/format1/building_executables.html

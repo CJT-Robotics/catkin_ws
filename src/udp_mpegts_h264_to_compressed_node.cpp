@@ -15,10 +15,10 @@
 #include <gst/video/video.h>
 
 static std::atomic<bool> g_stop{false};
-static void sigintHandler(int) {
-  g_stop = true;
-  ros::shutdown();
-}
+
+// IMPORTANT: keep signal handler minimal (async-signal-safe).
+// Do NOT call ros::shutdown() from a signal handler.
+static void sigintHandler(int) { g_stop = true; }
 
 static void drainBus(GstBus* bus) {
   while (true) {
@@ -60,6 +60,10 @@ int main(int argc, char** argv) {
 
   ros::NodeHandle nh;
   ros::NodeHandle pnh("~");
+
+  // Let ROS process callbacks in the background (more robust than relying on spinOnce in a tight loop)
+  ros::AsyncSpinner spinner(1);
+  spinner.start();
 
   int port = 5000;
   std::string topic = "/udp_cam/image_raw/compressed";  // default "compressed-style"
@@ -108,10 +112,13 @@ int main(int argc, char** argv) {
 
   GstStateChangeReturn scr = gst_element_set_state(pipeline, GST_STATE_PLAYING);
   ROS_INFO_STREAM("Pipeline set_state PLAYING returned: " << gst_element_state_change_return_get_name(scr));
+  ROS_INFO_STREAM("Publishing topic: " << topic);
   ROS_INFO_STREAM("Pipeline: " << pipeline_str);
 
   // JPEG params
   std::vector<int> params = {cv::IMWRITE_JPEG_QUALITY, jpeg_quality};
+
+  uint64_t published_frames = 0;
 
   while (ros::ok() && !g_stop) {
     drainBus(bus);
@@ -172,7 +179,18 @@ int main(int argc, char** argv) {
     msg.data.assign(jpeg.begin(), jpeg.end());
     pub.publish(msg);
 
-    ros::spinOnce();
+    published_frames++;
+
+    // Heartbeat: proves publish() is being called and whether anyone is subscribed
+    ROS_INFO_THROTTLE(1.0, "Published compressed frames=%lu subs=%u (topic=%s)",
+                      static_cast<unsigned long>(published_frames),
+                      pub.getNumSubscribers(),
+                      topic.c_str());
+  }
+
+  // If we were stopped via SIGINT, now shutdown ROS cleanly from normal code path.
+  if (!ros::isShuttingDown()) {
+    ros::shutdown();
   }
 
   ROS_INFO("Shutting down pipeline...");
