@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<launch>
+
+    <node name="rqt_gui_victim" pkg="rqt_gui" type="rqt_gui" output="screen" args="--perspective-file $(find rqt_guis)/victim.perspective"/>
+
+</launch>
