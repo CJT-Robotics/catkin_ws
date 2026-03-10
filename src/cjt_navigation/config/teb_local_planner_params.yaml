@@ -1,0 +1,38 @@
+TebLocalPlannerROS:
+  odom_topic: /Odometry
+  map_frame: /cjt/projected_map
+
+  no_inner_iterations: 1
+  no_outer_iterations: 1
+  # Verhindert das Planen von zu vielen alternativen Routen gleichzeitig
+  enable_homotopy_class_planning: False
+
+  footprint_model:
+    type: "polygon"
+    vertices: [[0.385, 0.33], [0.385, -0.33], [-0.385, -0.33], [-0.385, 0.33]]
+    # vertices: [[0.2, 0.1], [0.2, -0.1], [-0.2, -0.1], [-0.2, 0.1]]
+
+  max_vel_x: 0.15
+  max_vel_x_backwards: 0.1
+  max_vel_theta: 0.4
+  min_vel_theta: 0.1
+  acc_lim_x: 0.5      # Vorher 0.5
+  acc_lim_theta: 0.5    # Vorher 0.5
+
+  min_turning_radius: 0.0
+  wheelbase: 0.7
+  cmd_angle_instead_rotvel: False
+
+  weight_max_vel_x: 2
+  weight_acc_lim_x: 1
+  weight_kinematics_forward_drive: 25 # Zwingt ihn, lieber vorwärts zu fahren statt zu zappeln
+  weight_violation_penalty: 2.0
+
+  min_obstacle_dist: 0.03
+  inflation_dist: 0.3
+  include_costmap_obstacles: True
+  costmap_obstacles_behind_robot_dist: 1.0
+
+  xy_goal_tolerance: 0.15    # 25 cm Toleranz (statt oft 10 cm)
+  yaw_goal_tolerance: 0.1   # ca. 8-10 Grad Toleranz für die Drehung
+  free_goal_vel: False
