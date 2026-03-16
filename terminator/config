@@ -14,7 +14,7 @@
       type = Terminal
       parent = window0
       profile = default
-  [[GermanOpen26]]
+  [[RoboCup26]]
     [[[child0]]]
       type = Window
       parent = ""
@@ -185,7 +185,7 @@
       title = AUDIO
       uuid = 882ebe66-1092-4e51-a8b8-c40b837ec3c4
       command = ssh cjt@192.168.1.91; bash
-  [[MAZ GO26]]
+  [[MAZE RC26]]
     [[[child0]]]
       type = Window
       parent = ""
