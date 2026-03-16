@@ -1,0 +1,7 @@
+<launch>
+  <node name="cam2_listener" pkg="udp_cam" type="udp_mpegts_h264_to_compressed_cpp" output="screen">
+    <param name="port" value="5000" />
+    <param name="topic" value="/udp_cam1/image_raw/compressed" />
+    <param name="jpeg_quality" type="int" value="80" />
+  </node>
+</launch>

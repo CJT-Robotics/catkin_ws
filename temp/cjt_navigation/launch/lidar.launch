@@ -1,0 +1,10 @@
+<launch>
+    <node pkg="tf" type="static_transform_publisher" name="body_to_laser" args="0 0 0 0 -0.33 -0.032 body livox_frame 5" />
+    <node pkg="tf" type="static_transform_publisher" name="body_to_baselink" args="-0.35 -0.045 -0.27 0 0 0 livox_frame base_link 5" />
+
+    <node pkg="tf" type="static_transform_publisher" name="map_to_camera_init" args="0 0 0 0 0.330 -0.032 map camera_init 5" />
+
+    <include file="$(find livox_ros_driver2)/launch_ROS1/msg_MID360.launch"></include>
+
+    <include file="$(find fast_lio)/launch/mapping_mid360.launch" />
+</launch>
