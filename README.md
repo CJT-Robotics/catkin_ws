@@ -32,6 +32,7 @@ Danach wird es als Subtree in den Workspace eingebunden:
 
 ```bash
 git subtree add --prefix src/<repo_name> <repository-url> <branch>
+git push
 ```
 
 ### Änderungen im Workspace committen
