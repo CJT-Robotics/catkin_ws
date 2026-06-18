@@ -1,0 +1,2 @@
+- setup-file:
+    local-name: /home/cjt/catkin_ws/devel/.private/skid_steering/setup.sh
