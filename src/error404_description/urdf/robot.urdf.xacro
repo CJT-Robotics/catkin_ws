@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="error404">
+
+    <xacro:arg name="load_lidar" default="false" />
+    <xacro:arg name="load_camera_gimbal" default="false" />
+    <xacro:arg name="load_arm" default="false" />
+
+    <material name="black"><color rgba="0 0 0 1" /></material>
+    <material name="metal"><color rgba="0.8 0.8 0.8 1" /></material>
+    <material name="red"><color rgba="0.8 0 0 1" /></material>
+    <material name="dark_grey"><color rgba="0.2 0.2 0.2 1" /></material>
+
+    <link name="base_footprint" />
+    <joint name="base_footprint_joint" type="fixed">
+        <parent link="base_footprint" />
+        <child link="base_link" />
+        <origin xyz="0 0 0.05" rpy="0 0 0" />
+    </joint>
+
+    <link name="base_link">
+        <visual>
+            <origin rpy="0 0 0" xyz="0 0 0" />
+            <geometry>
+                <mesh filename="package://error404_meshes/meshes/robot_base.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+            <material name="metal" />
+        </visual>
+    </link>
+
+    <xacro:include filename="$(find error404_description)/urdf/wheel.urdf.xacro" />
+
+    <xacro:error404_right_wheel prefix="VR"  x_pos="0.3"  mesh_u="QL_VR_U" mesh_o="QL_VR_O" />
+    <xacro:error404_right_wheel prefix="VRM" x_pos="0.1"  mesh_u="QL_M_U"  mesh_o="QL_M_O" />
+    <xacro:error404_right_wheel prefix="HRM" x_pos="-0.1" mesh_u="QL_M_U"  mesh_o="QL_M_O" />
+    <xacro:error404_right_wheel prefix="HR"  x_pos="-0.3" mesh_u="QL_VL_U" mesh_o="QL_VL_O" />
+
+    <xacro:error404_left_wheel prefix="VL"  x_pos="0.3"  mesh_u="QL_VL_U" mesh_o="QL_VL_O" />
+    <xacro:error404_left_wheel prefix="VLM" x_pos="0.1"  mesh_u="QL_M_U"  mesh_o="QL_M_O" />
+    <xacro:error404_left_wheel prefix="HLM" x_pos="-0.1" mesh_u="QL_M_U"  mesh_o="QL_M_O" />
+    <xacro:error404_left_wheel prefix="HL"  x_pos="-0.3" mesh_u="QL_VR_U" mesh_o="QL_VR_O" />
+
+    <xacro:if value="$(arg load_lidar)">
+        <xacro:include filename="$(find error404_description)/urdf/livox.urdf.xacro" />
+        <xacro:module_livox parent="base_link" />
+    </xacro:if>
+
+    <xacro:if value="$(arg load_camera_gimbal)">
+        <xacro:include filename="$(find error404_description)/urdf/camera_gimbal.urdf.xacro" />
+        <xacro:module_camera_gimbal parent="base_link" />
+    </xacro:if>
+
+    <xacro:if value="$(arg load_arm)">
+        <xacro:include filename="$(find error404_description)/urdf/arm.urdf.xacro" />
+        <xacro:module_robot_arm parent="base_link" />
+    </xacro:if>
+
+</robot>

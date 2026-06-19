@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:macro name="module_livox" params="parent">
+
+        <material name="livox_silver">
+            <color rgba="0.5 0.5 0.5 1" />
+        </material>
+
+        <link name="livox_frame">
+            <visual>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <mesh filename="package://error404_meshes/meshes/livox_mid360.stl" scale="0.001 0.001 0.001" />
+                </geometry>
+                <material name="livox_silver" />
+            </visual>
+            <collision>
+                <origin xyz="0 0 0" rpy="0 0 0" />
+                <geometry>
+                    <cylinder radius="0.0325" length="0.038" />
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="livox_joint" type="fixed">
+            <parent link="${parent}" />
+            <child link="livox_frame" />
+            <origin xyz="0.35 0.03 0.19" rpy="1.571 0.785 0" />
+        </joint>
+
+    </xacro:macro>
+</robot>
