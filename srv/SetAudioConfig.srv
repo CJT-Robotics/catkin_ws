@@ -1,0 +1,6 @@
+int32 input_device_index
+int32 output_device_index
+string mode # "DUPLEX", "PTT_OP", "PTT_ROBOT"
+---
+bool success
+string message
