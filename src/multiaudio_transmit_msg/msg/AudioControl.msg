@@ -1,0 +1,2 @@
+bool is_full_duplex
+bool operator_is_talking
