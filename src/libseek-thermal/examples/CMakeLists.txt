@@ -24,3 +24,12 @@ install (TARGETS
     seek_snapshot
     DESTINATION "bin"
 )
+
+target_link_libraries(seek_viewer 
+    seek
+    ${roscpp_LIBRARIES}
+    ${image_transport_LIBRARIES}
+    ${cv_bridge_LIBRARIES}
+    ${sensor_msgs_LIBRARIES}
+    ${OpenCV_LIBS}
+)
