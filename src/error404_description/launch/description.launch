@@ -1,5 +1,5 @@
 <launch>
-  <arg name="lidar" default="false" />
+  <arg name="lidar" default="true" />
   <arg name="camera" default="false" />
   <arg name="arm" default="false" />
   
