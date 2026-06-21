@@ -13,6 +13,10 @@
 #include <sstream>
 #include <fcntl.h>
 
+#include <ros/ros.h>
+#include <image_transport/image_transport.h>
+#include <cv_bridge/cv_bridge.h>
+
 #ifdef __linux__
 #include <linux/videodev2.h>
 #include <unistd.h>
@@ -22,19 +26,7 @@
 using namespace cv;
 using namespace LibSeek;
 
-const std::string WINDOW_NAME = "SeekThermal";
-
-// Setup sig handling
-static volatile sig_atomic_t sigflag = 0;
-
-
 bool auto_exposure_lock = false;
-
-void handle_sig(int sig) {
-    (void)sig;
-    sigflag = 1;
-}
-
 
 // Normalize the image so that it uses the full color space available for display. 
 void normalize(Mat &inframe) {
@@ -85,13 +77,12 @@ void process_frame(Mat &inframe, Mat &outframe, float scale, int colormap, int r
         flip(frame_g8, frame_g8, 0);
     }
 
-    // Resize image: http://docs.opencv.org/3.2.0/da/d54/group__imgproc__transform.html#ga5bb5a1fea74ea38e1a5445ca803ff121
-    // Note this is expensive computationally, only do if option set != 1
+    // Resize image
     if (scale != 1.0) {
         resize(frame_g8, frame_g8, Size(), scale, scale, INTER_LINEAR);
     }
 
-    // Apply colormap: http://docs.opencv.org/3.2.0/d3/d50/group__imgproc__colormap.html#ga9a805d8262bcbe273f16be9ea2055a65
+    // Apply colormap
     if (colormap != -1) {
         applyColorMap(frame_g8, outframe, colormap);
     } else {
@@ -99,31 +90,9 @@ void process_frame(Mat &inframe, Mat &outframe, float scale, int colormap, int r
     }
 }
 
-void key_handler(char scancode) {
-    switch (scancode) {
-        case 'f': {
-            int windowFlag = getWindowProperty(WINDOW_NAME, WindowPropertyFlags::WND_PROP_FULLSCREEN) == cv::WINDOW_FULLSCREEN ? cv::WINDOW_NORMAL : cv::WINDOW_FULLSCREEN;
-            setWindowProperty(WINDOW_NAME, WindowPropertyFlags::WND_PROP_FULLSCREEN, windowFlag);
-            break;
-        }
-        case 's': {
-            waitKey(0);
-            break;
-        }
-        case 'a': {
-            auto_exposure_lock = !auto_exposure_lock;
-            std::cout << "AEL:" << auto_exposure_lock << std::endl;
-            break;
-        }
-        case 'q': {
-            sigflag = SIGINT;
-        }
-    }
-}
-
 #ifdef __linux__
 // Function to setup output to a v4l2 device
-int setup_v4l2(std::string output, int width,int height) {
+int setup_v4l2(std::string output, int width, int height) {
     int v4l2 = open(output.c_str(), O_RDWR); 
     if(v4l2 < 0) {
         std::cout << "Error opening v4l2 device: " << strerror(errno) << std::endl;
@@ -141,7 +110,6 @@ int setup_v4l2(std::string output, int width,int height) {
     
     v.fmt.pix.width = width;
     v.fmt.pix.height = height;
-    // BGR is not widely supported in v4l2 clients
     v.fmt.pix.pixelformat = V4L2_PIX_FMT_RGB24;
     v.fmt.pix.sizeimage = width * height * 3;
     t = ioctl(v4l2, VIDIOC_S_FMT, &v);
@@ -155,7 +123,6 @@ int setup_v4l2(std::string output, int width,int height) {
 }
 
 void v4l2_out(int v4l2, Mat& outframe) {
-    // Second colorspace conversion done here as applyColorMap only produces BGR. Do it in place.
     cvtColor(outframe, outframe, COLOR_BGR2RGB);
     int framesize = outframe.total() * outframe.elemSize();
     int written = write(v4l2, outframe.data, framesize);
@@ -176,15 +143,20 @@ void v4l2_out(int v4l2, Mat& outframe) {}
 
 
 int main(int argc, char** argv) {
+    ros::init(argc, argv, "seek_thermal_node");
+    ros::NodeHandle nh;
+    image_transport::ImageTransport it(nh);
+    image_transport::Publisher pub = it.advertise("seek/image_raw", 1);
+
     // Setup arguments for parser
-    args::ArgumentParser parser("Seek Thermal Viewer");
+    args::ArgumentParser parser("Seek Thermal Streamer");
     args::HelpFlag help(parser, "help", "Display this help menu", {'h', "help"});
-    args::ValueFlag<std::string> _mode(parser, "mode", "The mode to use - v4l2, window, file", {'m', "mode"});
+    args::ValueFlag<std::string> _mode(parser, "mode", "The mode to use - v4l2, file, ros (default)", {'m', "mode"});
     args::ValueFlag<std::string> _output(parser, "output", "Name of the file or video device to write to", {'o', "output"});
     args::ValueFlag<std::string> _ffc(parser, "FFC", "Additional Flat Field calibration - provide ffc file", {'F', "FFC"});
     args::ValueFlag<int> _fps(parser, "fps", "Video Output FPS - Kludge factor", {'f', "fps"});
     args::ValueFlag<float> _scale(parser, "scaling", "Output Scaling - multiple of original image", {'s', "scale"});
-    args::ValueFlag<int> _colormap(parser, "colormap", "Color Map - number between 0 and 21 (see: cv::ColormapTypes for maps available in your version of OpenCV)", { 'c', "colormap" });
+    args::ValueFlag<int> _colormap(parser, "colormap", "Color Map - number between 0 and 21", { 'c', "colormap" });
     args::ValueFlag<int> _rotate(parser, "rotate", "Rotation - 0, 90, 180 or 270 (default) degrees", {'r', "rotate"});
     args::ValueFlag<std::string> _camtype(parser, "camtype", "Seek Thermal Camera Model - seek or seekpro", {'t', "camtype"});
 
@@ -208,36 +180,25 @@ int main(int argc, char** argv) {
     }
     
     float scale = 1.0;
-    if (_scale)
-        scale = args::get(_scale);
+    if (_scale) scale = args::get(_scale);
 
-    std::string mode = "window";
-    if (_mode)
-        mode = args::get(_mode);
+    std::string mode = "ros";
+    if (_mode) mode = args::get(_mode);
 
     std::string camtype = "seek";
-    if (_camtype)
-        camtype = args::get(_camtype);
+    if (_camtype) camtype = args::get(_camtype);
 
-    // 7fps seems to be about what you get from a seek thermal compact
-    // Note: fps doesn't influence how often frames are processed, just the VideoWriter interpolation
     int fps = 7;
-    if (_fps)
-        fps = args::get(_fps);
+    if (_fps) fps = args::get(_fps);
 
-    // Colormap int corresponding to enum: https://docs.opencv.org/master/d3/d50/group__imgproc__colormap.html#ga9a805d8262bcbe273f16be9ea2055a65
-    int colormap = -1;
-    if (_colormap)
-        colormap = args::get(_colormap);
+    int colormap = 2;
+    if (_colormap) colormap = args::get(_colormap);
 
-    // Rotate default is landscape view to match camera logo/markings
     int rotate = 270;
-    if (_rotate)
-        rotate = args::get(_rotate);
+    if (_rotate) rotate = args::get(_rotate);
 
     std::string output = "";
-    if (_output)
-        output = args::get(_output);
+    if (_output) output = args::get(_output);
 
     if (output.empty()) {
         if (mode == "v4l2") {
@@ -248,10 +209,6 @@ int main(int argc, char** argv) {
             return 1;
         }
     }
-
-    // Register signals
-    signal(SIGINT, handle_sig);
-    signal(SIGTERM, handle_sig);
 
     // Setup seek camera
     LibSeek::SeekCam* seek;
@@ -268,11 +225,8 @@ int main(int argc, char** argv) {
         return 1;
     }
 
-    // Mat containers for seek frames
     Mat seekframe, outframe;
 
-    // Retrieve a single frame, resize to requested scaling value and then determine size of matrix
-    //  so we can size the VideoWriter stream correctly
     if (!seek->read(seekframe)) {
         std::cout << "Failed to read initial frame from camera, exiting" << std::endl;
         return 1;
@@ -280,13 +234,11 @@ int main(int argc, char** argv) {
 
     process_frame(seekframe, outframe, scale, colormap, rotate);
 
-    // Setup video for linux if that output is chosen
     int v4l2 = -1;
     if (mode == "v4l2") {
-        v4l2 = setup_v4l2(output, outframe.size().width,outframe.size().height);
+        v4l2 = setup_v4l2(output, outframe.size().width, outframe.size().height);
     }
 
-    // Create an output object, if mode specified then setup the pipeline unless mode is set to 'window'
     VideoWriter writer;
     if (mode == "file") {
 #if CV_MAJOR_VERSION > 2
@@ -298,45 +250,33 @@ int main(int argc, char** argv) {
             std::cerr << "Error can't create video writer" << std::endl;
             return 1;
         }
-
         std::cout << "Video stream created, dimension: " << outframe.cols << "x" << outframe.rows << ", fps:" << fps << std::endl;
-    } else if (mode == "window") {
-        namedWindow(WINDOW_NAME, cv::WINDOW_NORMAL);
-        setWindowProperty(WINDOW_NAME, WindowPropertyFlags::WND_PROP_ASPECT_RATIO, cv::WINDOW_KEEPRATIO);
-        resizeWindow(WINDOW_NAME, outframe.cols, outframe.rows);
     }
 
+    std::cout << "ROS-Stream gestartet. Veröffentliche auf Topic: /seek/image_raw" << std::endl;
 
-    // Main loop to retrieve frames from camera and write them out
-    while (!sigflag) {
+    while (ros::ok()) {
 
-        // If signal for interrupt/termination was received, break out of main loop and exit
         if (!seek->read(seekframe)) {
             std::cout << "Failed to read frame from camera, exiting" << std::endl;
             return 1;
         }
 
-        // Retrieve frame from seek and process
         process_frame(seekframe, outframe, scale, colormap, rotate);
+
+        sensor_msgs::ImagePtr msg = cv_bridge::CvImage(std_msgs::Header(), "bgr8", outframe).toImageMsg();
+        msg->header.stamp = ros::Time::now();
+        pub.publish(msg);
+        
+        ros::spinOnce();
 
         if (mode == "v4l2") {
             v4l2_out(v4l2, outframe);
-        } else if (mode == "window") {
-            imshow(WINDOW_NAME, outframe);
-            char c = waitKey(10);
-            key_handler(c);
-
-            // If the window is closed by the user all window properties will return -1 and we should terminate
-            if (getWindowProperty(WINDOW_NAME, WindowPropertyFlags::WND_PROP_FULLSCREEN) == -1) {
-                std::cout << "Window closed, exiting" << std::endl;
-                return 0;
-            }
-        } else {
+        } else if (mode == "file") {
             writer << outframe;
         }
-
     }
 
-    std::cout << "Break signal detected, exiting" << std::endl;
+    std::cout << "Node shut down" << std::endl;
     return 0;
 }

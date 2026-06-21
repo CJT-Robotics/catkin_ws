@@ -1,7 +1,7 @@
 project(libseek-thermal)
-cmake_minimum_required(VERSION 2.8)
+cmake_minimum_required(VERSION 3.0)
 
-# Request C++11 standard, using new CMake variables.
+# Request C++11 standard
 set (CMAKE_CXX_STANDARD 11)
 set (CMAKE_CXX_STANDARD_REQUIRED True)
 
@@ -26,14 +26,35 @@ message (STATUS "Build type: ${CMAKE_BUILD_TYPE}")
 
 include (MacroLogFeature)
 
+# -----------------------------------------------------------------------------
+# ROS-Abhängigkeiten als normales System-Paket suchen
+# -----------------------------------------------------------------------------
+find_package(roscpp REQUIRED)
+find_package(image_transport REQUIRED)
+find_package(cv_bridge REQUIRED)
+find_package(sensor_msgs REQUIRED)
+
+# Globale ROS-Includes setzen
+include_directories(
+    ${roscpp_INCLUDE_DIRS}
+    ${image_transport_INCLUDE_DIRS}
+    ${cv_bridge_INCLUDE_DIRS}
+    ${sensor_msgs_INCLUDE_DIRS}
+)
+
+# -----------------------------------------------------------------------------
+# Externe Bibliotheken
+# -----------------------------------------------------------------------------
 find_package (LibUSB)
 macro_log_feature (LIBUSB_FOUND "libusb" "Required to communicate via USB" "https://libusb.info/" TRUE)
 
 find_package (OpenCV REQUIRED)
 macro_log_feature (OPENCV_FOUND "OpenCV" "Required to handle image processing" "https://opencv.org/" TRUE)
 
+include_directories(${OpenCV_INCLUDE_DIRS})
+
 if (MSVC)
-	include_directories (${PROJECT_SOURCE_DIR}/win)
+    include_directories (${PROJECT_SOURCE_DIR}/win)
 endif ()
 
 add_subdirectory (src)

@@ -43,6 +43,7 @@ mkdir build
 cd build
 cmake ..
 make
+~/catkin_ws/src/libseek-thermal/build/examples/seek_viewer #to execute
 ```
 
 Install shared library, headers and binaries:
