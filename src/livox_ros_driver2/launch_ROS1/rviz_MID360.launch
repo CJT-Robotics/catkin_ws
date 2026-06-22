@@ -2,7 +2,7 @@
 
     <arg name="lvx_file_path" default="livox_test.lvx"/>
     <arg name="bd_list" default="100000000000000"/>
-    <arg name="xfer_format" default="0"/>
+    <arg name="xfer_format" default="1"/>
     <arg name="multi_topic" default="0"/>
     <arg name="data_src" default="0"/>
     <arg name="publish_freq" default="10.0"/>
@@ -31,7 +31,7 @@
 
     <node pkg="nodelet" type="nodelet" name="pcl_manager" args="manager" output="screen" />
 
-    <node pkg="nodelet" type="nodelet" name="self_filter_crop" args="load pcl/CropBox pcl_manager" output="screen">
+    <!-- <node pkg="nodelet" type="nodelet" name="self_filter_crop" args="load pcl/CropBox pcl_manager" output="screen">
         <remap from="~input" to="livox/lidar" />
         <remap from="~output" to="livox/lidar_filtered" />
 <rosparam>
@@ -45,6 +45,6 @@ min_z: -0.3
 max_z: 0.3
 negative: true
 </rosparam>
-    </node>
+    </node> -->
 
     </launch>

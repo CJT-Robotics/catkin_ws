@@ -28,5 +28,13 @@
             <origin xyz="0.35 -0.022 0.19" rpy="0.5236 0 1.5708" />
         </joint>
 
+        <link name="body" />
+
+        <joint name="livox_to_body_joint" type="fixed">
+            <parent link="livox_frame" />
+            <child link="body" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </joint>
+
     </xacro:macro>
 </robot>

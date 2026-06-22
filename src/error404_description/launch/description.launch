@@ -1,7 +1,7 @@
 <launch>
   <arg name="lidar" default="true" />
-  <arg name="camera" default="false" />
-  <arg name="arm" default="false" />
+  <arg name="camera" default="true" />
+  <arg name="arm" default="true" />
   
   <arg name="use_gui" default="false" />
 
