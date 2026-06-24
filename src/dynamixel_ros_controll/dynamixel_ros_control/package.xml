@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>dynamixel_ros_control</name>
+  <version>0.0.0</version>
+  <description>Provides a hardware interface for dynamixel motors.</description>
+
+  <maintainer email="oehler@sim.tu-darmstadt.de">Martin Oehler</maintainer>
+
+
+  <!-- One license tag required, multiple allowed, one license per tag -->
+  <!-- Commonly used license strings: -->
+  <!--   BSD, MIT, Boost Software License, GPLv2, GPLv3, LGPLv2.1, LGPLv3 -->
+  <license>TODO</license>
+
+
+  <author email="oehler@sim.tu-darmstadt.de">Martin Oehler</author>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>controller_manager</depend>
+  <depend>cuckoo_time_translator</depend>
+  <depend>dynamixel_sdk</depend>
+  <depend>hardware_interface</depend>
+  <depend>yaml-cpp</depend>
+  <depend>dynamixel_ros_control_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+
+  <export>
+  </export>
+</package>
