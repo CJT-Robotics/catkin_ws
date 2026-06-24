@@ -18,6 +18,11 @@ rosdep install --from-paths . --ignore-src -r -y
 git clone https://github.com/ethz-asl/cuckoo_time_translator.git
 ```
 
+catkin simple (dependency of cuckoo_time_translator) is also not available as a binary and has to be built from source.
+```
+git clone https://github.com/catkin/catkin_simple.git
+```
+
 
 
 ## Getting started
