@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<launch>
+    <include file="$(find joy_launcher)/launch/joy.launch" />
+    <include file="$(find joy_launcher)/launch/spacenav.launch" />
+</launch>
