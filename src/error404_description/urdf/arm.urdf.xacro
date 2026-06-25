@@ -1,188 +1,188 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <xacro:macro name="module_robot_arm" params="parent">
+    <xacro:macro name="module_robot_arm" params="parent">
 
-    <link name="arm_1_waist_base">
-    </link>
-    <joint name="arm_1_waist_base_fixed" type="fixed">
-        <parent link="${parent}" />
-        <child link="arm_1_waist_base" />
-        <origin xyz="-0.35 0 0.1" rpy="0 0 0" />
-    </joint>
+        <link name="arm_1_waist_base">
+        </link>
+        <joint name="arm_1_waist_base_fixed" type="fixed">
+            <parent link="${parent}" />
+            <child link="arm_1_waist_base" />
+            <origin xyz="-0.35 0 0.1" rpy="0 0 0" />
+        </joint>
 
-    <link name="arm_1_waist_link" />
-    <joint name="arm_1_waist_joint" type="revolute">
-        <parent link="arm_1_waist_base" />
-        <child link="arm_1_waist_link" />
-        <origin xyz="0 0 0" rpy="0 0 0" />
-        <axis xyz="0 0 1" />
-        <limit lower="-3.14" upper="3.14" effort="3.0" velocity="2.0" />
-    </joint>
+        <link name="arm_1_waist_link" />
+        <joint name="arm_1_waist_joint" type="revolute">
+            <parent link="arm_1_waist_base" />
+            <child link="arm_1_waist_link" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <axis xyz="0 0 1" />
+            <limit lower="-3.14" upper="3.14" effort="3.0" velocity="2.0" />
+        </joint>
 
-    <link name="arm_1_waist_top" />
-    <joint name="arm_1_waist_top_fixed" type="fixed">
-        <parent link="arm_1_waist_link" />
-        <child link="arm_1_waist_top" />
-        <origin xyz="0 0 0.12" rpy="0 0 0" />
-    </joint>
+        <link name="arm_1_waist_top" />
+        <joint name="arm_1_waist_top_fixed" type="fixed">
+            <parent link="arm_1_waist_link" />
+            <child link="arm_1_waist_top" />
+            <origin xyz="0 0 0.12" rpy="0 0 0" />
+        </joint>
 
-    <link name="arm_2_shoulder_base">
-    </link>
-    <joint name="arm_2_shoulder_base_fixed" type="fixed">
-        <parent link="arm_1_waist_top" />
-        <child link="arm_2_shoulder_base" />
-        <origin xyz="0 0 0" rpy="0 0 0" />
-    </joint>
+        <link name="arm_2_shoulder_base">
+        </link>
+        <joint name="arm_2_shoulder_base_fixed" type="fixed">
+            <parent link="arm_1_waist_top" />
+            <child link="arm_2_shoulder_base" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </joint>
 
-    <link name="arm_2_shoulder_link" />
-    <joint name="arm_2_shoulder_joint" type="revolute">
-        <parent link="arm_2_shoulder_base" />
-        <child link="arm_2_shoulder_link" />
-        <origin xyz="0 0 0" rpy="0 0 0" />
-        <axis xyz="0 1 0" />
-        <limit lower="-3.14" upper="0" effort="3.0" velocity="2.0" />
-    </joint>
+        <link name="arm_2_shoulder_link" />
+        <joint name="arm_2_shoulder_joint" type="revolute">
+            <parent link="arm_2_shoulder_base" />
+            <child link="arm_2_shoulder_link" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <axis xyz="0 1 0" />
+            <limit lower="-3.14" upper="0" effort="3.0" velocity="2.0" />
+        </joint>
 
-    <link name="arm_2_shoulder_top" />
-    <joint name="arm_2_shoulder_top_fixed" type="fixed">
-        <parent link="arm_2_shoulder_link" />
-        <child link="arm_2_shoulder_top" />
-        <origin xyz="0.58 0 0" rpy="0 0 0" />
-    </joint>
+        <link name="arm_2_shoulder_top" />
+        <joint name="arm_2_shoulder_top_fixed" type="fixed">
+            <parent link="arm_2_shoulder_link" />
+            <child link="arm_2_shoulder_top" />
+            <origin xyz="0.58 0 0" rpy="0 0 0" />
+        </joint>
 
-    <link name="arm_3_elbow_base"></link>
-    <joint name="arm_3_elbow_base_fixed" type="fixed">
-        <parent link="arm_2_shoulder_top" />
-        <child link="arm_3_elbow_base" />
-        <origin xyz="0 0 0.045" rpy="3.14 3.14 0" />
-    </joint>
+        <link name="arm_3_elbow_base"></link>
+        <joint name="arm_3_elbow_base_fixed" type="fixed">
+            <parent link="arm_2_shoulder_top" />
+            <child link="arm_3_elbow_base" />
+            <origin xyz="0 0 0.045" rpy="3.14 3.14 0" />
+        </joint>
 
-    <link name="arm_3_elbow_link" />
-    <joint name="arm_3_elbow_joint" type="revolute">
-        <parent link="arm_3_elbow_base" />
-        <child link="arm_3_elbow_link" />
-        <origin xyz="0 0 0" rpy="0 0 0" />
-        <axis xyz="0 1 0" />
-        <limit lower="-3.14" upper="0" effort="3.0" velocity="2.0" />
-    </joint>
+        <link name="arm_3_elbow_link" />
+        <joint name="arm_3_elbow_joint" type="revolute">
+            <parent link="arm_3_elbow_base" />
+            <child link="arm_3_elbow_link" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <axis xyz="0 1 0" />
+            <limit lower="-3.14" upper="0" effort="3.0" velocity="2.0" />
+        </joint>
 
-    <link name="arm_3_elbow_top"></link>
-    <joint name="arm_3_elbow_top_fixed" type="fixed">
-        <parent link="arm_3_elbow_link" />
-        <child link="arm_3_elbow_top" />
-        <origin xyz="0.028 0 0" rpy="0 0 0" />
-    </joint>
+        <link name="arm_3_elbow_top"></link>
+        <joint name="arm_3_elbow_top_fixed" type="fixed">
+            <parent link="arm_3_elbow_link" />
+            <child link="arm_3_elbow_top" />
+            <origin xyz="0.028 0 0" rpy="0 0 0" />
+        </joint>
 
-    <link name="arm_4_wrist_base">
-    </link>
-    <joint name="arm_4_wrist_base_fixed" type="fixed">
-        <parent link="arm_3_elbow_top" />
-        <child link="arm_4_wrist_base" />
-        <origin xyz="0 0 0" rpy="0 0 0" />
-    </joint>
+        <link name="arm_4_wrist_base">
+        </link>
+        <joint name="arm_4_wrist_base_fixed" type="fixed">
+            <parent link="arm_3_elbow_top" />
+            <child link="arm_4_wrist_base" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </joint>
 
-    <link name="arm_4_wrist_link" />
-    <joint name="arm_4_wrist_joint" type="revolute">
-        <parent link="arm_4_wrist_base" />
-        <child link="arm_4_wrist_link" />
-        <origin xyz="0.0 0 0" rpy="0 0 0" />
-        <axis xyz="1 0 0" />
-        <limit lower="-3.14" upper="3.14" effort="3.0" velocity="2.0" />
-    </joint>
+        <link name="arm_4_wrist_link" />
+        <joint name="arm_4_wrist_joint" type="revolute">
+            <parent link="arm_4_wrist_base" />
+            <child link="arm_4_wrist_link" />
+            <origin xyz="0.0 0 0" rpy="0 0 0" />
+            <axis xyz="1 0 0" />
+            <limit lower="-3.14" upper="3.14" effort="3.0" velocity="2.0" />
+        </joint>
 
-    <link name="arm_4_wrist_top" />
-    <joint name="arm_4_wrist_top_fixed" type="fixed">
-        <parent link="arm_4_wrist_link" />
-        <child link="arm_4_wrist_top" />
-        <origin xyz="0.48 0 0" rpy="0 0 0" />
-    </joint>
+        <link name="arm_4_wrist_top" />
+        <joint name="arm_4_wrist_top_fixed" type="fixed">
+            <parent link="arm_4_wrist_link" />
+            <child link="arm_4_wrist_top" />
+            <origin xyz="0.48 0 0" rpy="0 0 0" />
+        </joint>
 
-    <link name="arm_5_yawpitch_base">
-    </link>
-    <joint name="arm_5_yawpitch_base_fixed" type="fixed">
-        <parent link="arm_4_wrist_top" />
-        <child link="arm_5_yawpitch_base" />
-        <origin xyz="0 0 0" rpy="0 0 0" />
-    </joint>
-    <link name="arm_5_yawpitch_link" />
-    <joint name="arm_5_yawpitch_joint" type="revolute">
-        <parent link="arm_5_yawpitch_base" />
-        <child link="arm_5_yawpitch_link" />
-        <origin xyz="0 0 0" rpy="0 0 0" />
-        <axis xyz="0 0 1" />
-        <limit lower="-1.57" upper="1.57" effort="3.0" velocity="2.0" />
-    </joint>
-    <link name="arm_5_yawpitch_top">
-    </link>
-    <joint name="arm_5_yawpitch_top_fixed" type="fixed">
-        <parent link="arm_5_yawpitch_link" />
-        <child link="arm_5_yawpitch_top" />
-        <origin xyz="0.03 0 0" rpy="0 0 0" />
-    </joint>
+        <link name="arm_5_yawpitch_base">
+        </link>
+        <joint name="arm_5_yawpitch_base_fixed" type="fixed">
+            <parent link="arm_4_wrist_top" />
+            <child link="arm_5_yawpitch_base" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </joint>
+        <link name="arm_5_yawpitch_link" />
+        <joint name="arm_5_yawpitch_joint" type="revolute">
+            <parent link="arm_5_yawpitch_base" />
+            <child link="arm_5_yawpitch_link" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <axis xyz="0 0 1" />
+            <limit lower="-1.57" upper="1.57" effort="3.0" velocity="2.0" />
+        </joint>
+        <link name="arm_5_yawpitch_top">
+        </link>
+        <joint name="arm_5_yawpitch_top_fixed" type="fixed">
+            <parent link="arm_5_yawpitch_link" />
+            <child link="arm_5_yawpitch_top" />
+            <origin xyz="0.03 0 0" rpy="0 0 0" />
+        </joint>
 
 
-    <link name="arm_6_roll_base">
-    </link>
-    <joint name="arm_6_roll_base_fixed" type="fixed">
-        <parent link="arm_5_yawpitch_top" />
-        <child link="arm_6_roll_base" />
-        <origin xyz="0 0 0" rpy="0 0 0" />
-    </joint>
-    <link name="arm_6_roll_link" />
-    <joint name="arm_6_roll_joint" type="revolute">
-        <parent link="arm_6_roll_base" />
-        <child link="arm_6_roll_link" />
-        <origin xyz="0 0 0" rpy="0 0 0" />
-        <axis xyz="1 0 0" />
-        <limit lower="-3.14" upper="3.14" effort="3.0" velocity="2.0" />
-    </joint>
-    <link name="arm_6_roll_top">
-    </link>
-    <joint name="arm_6_roll_top_fixed" type="fixed">
-        <parent link="arm_6_roll_link" />
-        <child link="arm_6_roll_top" />
-        <origin xyz="0.15 0 0" rpy="0 0 0" />
-    </joint>
+        <link name="arm_6_roll_base">
+        </link>
+        <joint name="arm_6_roll_base_fixed" type="fixed">
+            <parent link="arm_5_yawpitch_top" />
+            <child link="arm_6_roll_base" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+        </joint>
+        <link name="arm_6_roll_link" />
+        <joint name="arm_6_roll_joint" type="revolute">
+            <parent link="arm_6_roll_base" />
+            <child link="arm_6_roll_link" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <axis xyz="1 0 0" />
+            <limit lower="-3.14" upper="3.14" effort="3.0" velocity="2.0" />
+        </joint>
+        <link name="arm_6_roll_top">
+        </link>
+        <joint name="arm_6_roll_top_fixed" type="fixed">
+            <parent link="arm_6_roll_link" />
+            <child link="arm_6_roll_top" />
+            <origin xyz="0.15 0 0" rpy="0 0 0" />
+        </joint>
 
-    <link name="sensor_head_plate">
-        <visual>
-            <geometry><box size="0.003 0.05 0.05"/></geometry>
-            <material name="metal"/>
-        </visual>
-    </link>
-    <joint name="arm_6_to_sensor_plate" type="fixed">
-        <parent link="arm_6_roll_base"/>
-        <child link="sensor_head_plate"/>
-        <origin xyz="0 0 -0.025" rpy="0 0 0"/> 
-    </joint>
+        <link name="sensor_head_plate">
+            <visual>
+                <geometry><box size="0.003 0.05 0.05"/></geometry>
+                <material name="metal"/>
+            </visual>
+        </link>
+        <joint name="arm_6_to_sensor_plate" type="fixed">
+            <parent link="arm_6_roll_base"/>
+            <child link="sensor_head_plate"/>
+            <origin xyz="0 0 -0.025" rpy="0 0 0"/> 
+        </joint>
 
-    <link name="mic_frame"/>
-    <joint name="plate_to_mic" type="fixed">
-        <parent link="sensor_head_plate"/>
-        <child link="mic_frame"/>
-        <origin xyz="0.04 0 0.02" rpy="0 0 0"/>
-    </joint>
+        <link name="mic_frame"/>
+        <joint name="plate_to_mic" type="fixed">
+            <parent link="sensor_head_plate"/>
+            <child link="mic_frame"/>
+            <origin xyz="0.04 0 0.02" rpy="0 0 0"/>
+        </joint>
 
-    <link name="camera_top_link"/>
-    <joint name="plate_to_camera" type="fixed">
-        <parent link="sensor_head_plate"/>
-        <child link="camera_top_link"/>
-        <origin xyz="0.05 0.03 0.02" rpy="0 0 0"/>
-    </joint>
+        <link name="camera_top_link"/>
+        <joint name="plate_to_camera" type="fixed">
+            <parent link="sensor_head_plate"/>
+            <child link="camera_top_link"/>
+            <origin xyz="0.05 0.03 0.02" rpy="0 0 0"/>
+        </joint>
 
-    <link name="thermal_camera_link"/>
-    <joint name="plate_to_thermal" type="fixed">
-        <parent link="sensor_head_plate"/>
-        <child link="thermal_camera_link"/>
-        <origin xyz="0.05 -0.03 0.02" rpy="0 0 0"/>
-    </joint>
+        <link name="thermal_camera_link"/>
+        <joint name="plate_to_thermal" type="fixed">
+            <parent link="sensor_head_plate"/>
+            <child link="thermal_camera_link"/>
+            <origin xyz="0.05 -0.03 0.02" rpy="0 0 0"/>
+        </joint>
 
-    <link name="magnetometer_link"/>
-    <joint name="plate_to_mag" type="fixed">
-        <parent link="sensor_head_plate"/>
-        <child link="magnetometer_link"/>
-        <origin xyz="0 0 0.01" rpy="0 0 0"/>
-    </joint>
+        <link name="magnetometer_link"/>
+        <joint name="plate_to_mag" type="fixed">
+            <parent link="sensor_head_plate"/>
+            <child link="magnetometer_link"/>
+            <origin xyz="0 0 0.01" rpy="0 0 0"/>
+        </joint>
 
-  </xacro:macro>
+    </xacro:macro>
 </robot>

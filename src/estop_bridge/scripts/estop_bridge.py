@@ -4,7 +4,7 @@ import rospy
 import serial
 from std_msgs.msg import Bool
 
-PORT = "/dev/ttyACM0"
+PORT = "/dev/esp32"
 BAUD = 9600
 TIMEOUT_SEC = 0.2
 
