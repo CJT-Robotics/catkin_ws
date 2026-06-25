@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <launch>
   <!-- <group ns="arm_control"> -->
-    <rosparam file="$(find dynamixel_ros_control)/config/camera_controllers.yaml" command="load"/>
+    <rosparam file="$(find dynamixel_ros_control)/config/controllers.yaml" command="load"/>
 
     <!-- <remap from="joint_states" to="/joint_states" /> -->
 
@@ -10,9 +10,16 @@
     </node>
   
     <node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false" output="screen"
-          args="joint_state_controller 
-                pitch_joint_position_controller
-                yaw_joint_position_controller">    
+          args="joint_state_controller
+                arm_1_waist_joint_position_controller
+                arm_2_shoulder_joint_position_controller
+                arm_3_elbow_joint_position_controller
+                arm_4_wrist_joint_position_controller
+                arm_5_yaw_joint_position_controller
+                arm_6_roll_joint_position_controller
+                arm_7_gripper_left_joint_position_controller
+                arm_8_gripper_right_joint_position_controller
+                ">    
     </node>
   <!-- </group> -->
 </launch>

@@ -1,0 +1,51 @@
+joint_state_controller:
+  type: joint_state_controller/JointStateController
+  publish_rate: 20 
+
+arm_1_waist_joint_position_controller:
+  type: "position_controllers/JointPositionController"
+  joint: arm_1_waist_joint
+
+arm_2_shoulder_joint_position_controller:
+  type: "position_controllers/JointPositionController"
+  joint: arm_2_shoulder_joint
+
+arm_3_elbow_joint_position_controller:
+  type: "position_controllers/JointPositionController"
+  joint: arm_3_elbow_joint
+
+arm_4_wrist_joint_position_controller:
+  type: "position_controllers/JointPositionController"
+  joint: arm_4_wrist_joint
+
+arm_5_yaw_position_controller:
+  type: "position_controllers/JointPositionController"
+  joint: arm_5_yaw_joint
+
+arm_6_roll_joint_position_controller:
+  type: "position_controllers/JointPositionController"
+  joint: arm_6_roll_joint
+
+arm_7_gripper_left_joint_position_controller:
+  type: "position_controllers/JointPositionController"
+  joint: arm_7_gripper_left_joint
+
+arm_8_gripper_right_joint_position_controller:
+  type: "position_controllers/JointPositionController"
+  joint: arm_8_gripper_right_joint
+
+
+
+
+
+
+# test_joint_4_position_controller:
+#   type: "position_controllers/JointPositionController"
+#   joint: test_joint_4
+# pitch_joint_position_controller:
+#   type: "position_controllers/JointPositionController"
+#   joint: pitch_joint
+  
+# yaw_joint_position_controller:
+#   type: "position_controllers/JointPositionController"
+#   joint: yaw_joint

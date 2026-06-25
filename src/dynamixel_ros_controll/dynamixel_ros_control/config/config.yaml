@@ -1,5 +1,5 @@
 debug: false
-control_rate: 20.0 
+control_rate: 15.0
 torque_on_startup: false
 torque_off_on_shutdown: true
 dynamixels:
@@ -13,11 +13,27 @@ dynamixels:
     read_effort: false
   control_mode: position
   device_info: # read/write all devices with one packet
-    yaw_joint:
-      id: 20
-    pitch_joint:
-      id: 21
-  publish_registers:
-    present_temperature: 
-      topic: /dynamixels/temperature
-      frequency: 10 # Hz
+    arm_1_waist_joint:
+      id: 1
+    arm_2_shoulder_joint:
+      id: 2
+    arm_2_shoulder_joint_2:
+      id: 3
+    arm_3_elbow_joint:
+      id: 4
+    arm_3_elbow_joint_2:
+      id: 5
+    arm_4_wrist_joint:
+      id: 6
+    arm_5_yaw_joint:
+      id: 7
+    arm_6_roll_joint:
+      id: 8
+    arm_7_gripper_left_joint:
+      id: 9
+    arm_8_gripper_right_joint:
+      id: 10
+  # publish_registers:
+  #   present_temperature: 
+  #     topic: /dynamixels/temperature
+  #     frequency: 10 # Hz
