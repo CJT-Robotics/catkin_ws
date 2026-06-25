@@ -73,50 +73,50 @@
         <origin xyz="0.028 0 0" rpy="0 0 0" />
     </joint>
 
-    <link name="arm_4_roll_base">
+    <link name="arm_4_wrist_base">
     </link>
-    <joint name="arm_4_roll_base_fixed" type="fixed">
+    <joint name="arm_4_wrist_base_fixed" type="fixed">
         <parent link="arm_3_elbow_top" />
-        <child link="arm_4_roll_base" />
+        <child link="arm_4_wrist_base" />
         <origin xyz="0 0 0" rpy="0 0 0" />
     </joint>
 
-    <link name="arm_4_roll_link" />
-    <joint name="arm_4_roll_joint" type="revolute">
-        <parent link="arm_4_roll_base" />
-        <child link="arm_4_roll_link" />
+    <link name="arm_4_wrist_link" />
+    <joint name="arm_4_wrist_joint" type="revolute">
+        <parent link="arm_4_wrist_base" />
+        <child link="arm_4_wrist_link" />
         <origin xyz="0.0 0 0" rpy="0 0 0" />
         <axis xyz="1 0 0" />
         <limit lower="-3.14" upper="3.14" effort="3.0" velocity="2.0" />
     </joint>
 
-    <link name="arm_4_roll_top" />
-    <joint name="arm_4_roll_top_fixed" type="fixed">
-        <parent link="arm_4_roll_link" />
-        <child link="arm_4_roll_top" />
+    <link name="arm_4_wrist_top" />
+    <joint name="arm_4_wrist_top_fixed" type="fixed">
+        <parent link="arm_4_wrist_link" />
+        <child link="arm_4_wrist_top" />
         <origin xyz="0.48 0 0" rpy="0 0 0" />
     </joint>
 
-    <link name="arm_5_pitch_base">
+    <link name="arm_5_yawpitch_base">
     </link>
-    <joint name="arm_5_pitch_base_fixed" type="fixed">
-        <parent link="arm_4_roll_top" />
-        <child link="arm_5_pitch_base" />
+    <joint name="arm_5_yawpitch_base_fixed" type="fixed">
+        <parent link="arm_4_wrist_top" />
+        <child link="arm_5_yawpitch_base" />
         <origin xyz="0 0 0" rpy="0 0 0" />
     </joint>
-    <link name="arm_5_pitch_link" />
-    <joint name="arm_5_pitch_joint" type="revolute">
-        <parent link="arm_5_pitch_base" />
-        <child link="arm_5_pitch_link" />
+    <link name="arm_5_yawpitch_link" />
+    <joint name="arm_5_yawpitch_joint" type="revolute">
+        <parent link="arm_5_yawpitch_base" />
+        <child link="arm_5_yawpitch_link" />
         <origin xyz="0 0 0" rpy="0 0 0" />
         <axis xyz="0 0 1" />
         <limit lower="-1.57" upper="1.57" effort="3.0" velocity="2.0" />
     </joint>
-    <link name="arm_5_pitch_top">
+    <link name="arm_5_yawpitch_top">
     </link>
-    <joint name="arm_5_pitch_top_fixed" type="fixed">
-        <parent link="arm_5_pitch_link" />
-        <child link="arm_5_pitch_top" />
+    <joint name="arm_5_yawpitch_top_fixed" type="fixed">
+        <parent link="arm_5_yawpitch_link" />
+        <child link="arm_5_yawpitch_top" />
         <origin xyz="0.03 0 0" rpy="0 0 0" />
     </joint>
 
@@ -124,7 +124,7 @@
     <link name="arm_6_roll_base">
     </link>
     <joint name="arm_6_roll_base_fixed" type="fixed">
-        <parent link="arm_5_pitch_top" />
+        <parent link="arm_5_yawpitch_top" />
         <child link="arm_6_roll_base" />
         <origin xyz="0 0 0" rpy="0 0 0" />
     </joint>
