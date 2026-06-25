@@ -28,6 +28,16 @@ catkin simple needs the ros-noetic-controller-manager
 sudo apt install ros-noetic-controller-manager
 ```
 
+install deps for ros joint controllers
+```
+sudo apt install -y \
+  ros-noetic-ros-control \
+  ros-noetic-ros-controllers \
+  ros-noetic-controller-manager \
+  ros-noetic-joint-state-controller \
+  ros-noetic-position-controllers
+```
+
 
 ## Getting started
 The servo chain has to be configured using a yaml configuration file. Considering a simple chain with two Dynamixel motors a minimal configuration file could look like this:
