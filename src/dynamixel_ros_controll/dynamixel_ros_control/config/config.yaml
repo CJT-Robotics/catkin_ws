@@ -1,0 +1,23 @@
+debug: false
+control_rate: 20.0 
+torque_on_startup: false
+torque_off_on_shutdown: true
+dynamixels:
+  port_info:
+    port_name: /dev/dynamixel
+    protocol_version: 2
+    baud_rate: 57600
+  read_values: # write values are given by the control mode
+    read_position: true
+    read_velocity: false
+    read_effort: false
+  control_mode: position
+  device_info: # read/write all devices with one packet
+    yaw_joint:
+      id: 20
+    pitch_joint:
+      id: 21
+  publish_registers:
+    present_temperature: 
+      topic: /dynamixels/temperature
+      frequency: 10 # Hz

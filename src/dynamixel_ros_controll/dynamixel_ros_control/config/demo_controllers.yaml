@@ -10,11 +10,11 @@ joint_state_controller:
     
 joint_0_position_controller:
   type: "position_controllers/JointPositionController"
-  joint: joint_0
+  joint: pitch_joint
   
 joint_1_position_controller:
   type: "position_controllers/JointPositionController"
-  joint: joint_1
+  joint: yaw_joint
 
 
 # joint_0_velocity_controller:

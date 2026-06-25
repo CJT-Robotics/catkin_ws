@@ -13,9 +13,9 @@ dynamixels:
     read_effort: false
   control_mode: position
   device_info: # read/write all devices with one packet
-    joint_0:
+    pitch_joint:
       id: 20
-    joint_1:
+    yaw_joint:
       id: 21
  #write_registers:
     #joint_0:
