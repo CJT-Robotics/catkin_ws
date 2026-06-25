@@ -23,6 +23,10 @@ catkin simple (dependency of cuckoo_time_translator) is also not available as a 
 git clone https://github.com/catkin/catkin_simple.git
 ```
 
+catkin simple needs the ros-noetic-controller-manager
+```
+sudo apt install ros-noetic-controller-manager
+```
 
 
 ## Getting started
