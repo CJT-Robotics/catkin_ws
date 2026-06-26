@@ -1,0 +1,9 @@
+offsets: # offsets for the home positions of the dynamixels in radians
+  arm_1_waist_joint: 10.00
+  arm_2_shoulder_joint: 10.00
+  arm_3_elbow_joint: 10.00
+  arm_4_wrist_joint: 10.00
+  arm_5_yawpitch_joint: 10.00
+  arm_6_roll_joint: 10.00
+  arm_7_gripper_left_joint: 10.00
+  arm_8_gripper_right_joint: 10.00
