@@ -19,7 +19,7 @@ class _SignalBridge(QObject):
 
 
 class JointMonitorPlugin(Plugin):
-	TOPIC_NAME = "/cjt/joint_states"
+	TOPIC_NAME = "/cjt/joint_states_raw"
 	TARGET_JOINTS = [
 		"arm_1_waist_joint",
 		"arm_2_shoulder_joint",
