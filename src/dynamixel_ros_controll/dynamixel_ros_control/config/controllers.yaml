@@ -1,6 +1,6 @@
-joint_state_controller:
+joint_state_controller_raw:
   type: joint_state_controller/JointStateController
-  publish_rate: 20 
+  publish_rate: 15
 
 arm_1_waist_joint_position_controller:
   type: "position_controllers/JointPositionController"
@@ -18,9 +18,9 @@ arm_4_wrist_joint_position_controller:
   type: "position_controllers/JointPositionController"
   joint: arm_4_wrist_joint
 
-arm_5_yaw_position_controller:
+arm_5_yawpitch_joint_position_controller:
   type: "position_controllers/JointPositionController"
-  joint: arm_5_yaw_joint
+  joint: arm_5_yawpitch_joint
 
 arm_6_roll_joint_position_controller:
   type: "position_controllers/JointPositionController"
@@ -37,11 +37,8 @@ arm_8_gripper_right_joint_position_controller:
 
 
 
+# yaw und pitch für den Kameraturm
 
-
-# test_joint_4_position_controller:
-#   type: "position_controllers/JointPositionController"
-#   joint: test_joint_4
 # pitch_joint_position_controller:
 #   type: "position_controllers/JointPositionController"
 #   joint: pitch_joint
