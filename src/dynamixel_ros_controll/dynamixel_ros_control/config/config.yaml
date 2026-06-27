@@ -1,7 +1,11 @@
 debug: false
 control_rate: 15.0
-torque_on_startup: false
+torque_on_startup: true
 torque_off_on_shutdown: true
+time_translator:
+  device_time:
+    filter_algo: 1
+    switch_time: 150
 dynamixels:
   port_info:
     port_name: /dev/dynamixel
@@ -19,23 +23,14 @@ dynamixels:
       homing_offset: 2.522
     arm_2_shoulder_joint:
       id: 2 # id 2 and 3, both for ellbow joint. 3 copies pwm of 2
-      # ich hab keine ahnung ob die die limits hier rein müssen
-      # oder zu den write_registern, einfach mal beides gemacht
-      # BEIDE WERTE ÄNDERN!
-      max_position_limit: 4.4009
-      min_position_limit: 1.5442
     arm_3_elbow_joint:
       id: 4 # id 4 and 5, both for ellbow joint. 5 copies pwm of 4
-      max_position_limit: 4.5414
-      min_position_limit: 1.6152
     arm_4_wrist_joint:
       id: 6
       control_mode: extended_position
       homing_offset: 2.4768     # 1.6512 old
     arm_5_yawpitch_joint:
       id: 7
-      max_position_limit: 4.7437
-      min_position_limit: 1.5812
     arm_6_roll_joint:
       id: 8
       control_mode: extended_position
@@ -61,7 +56,7 @@ dynamixels:
     arm_2_shoulder_joint:
       max_position_limit: 4.4009
       min_position_limit: 1.5442
-      profile_acceleration: 30
+      profile_acceleration: 15
       profile_velocity: 15
       position_p_gain: 800
       position_i_gain: 0
@@ -71,8 +66,8 @@ dynamixels:
     arm_3_elbow_joint:  
       max_position_limit: 4.5414
       min_position_limit: 1.6152
-      profile_acceleration: 30
-      profile_velocity: 30
+      profile_acceleration: 15
+      profile_velocity: 15
       position_p_gain: 800
       position_i_gain: 0
       position_d_gain: 0
@@ -80,7 +75,7 @@ dynamixels:
       feedforward_2nd_gain: 0
     arm_4_wrist_joint:
       profile_acceleration: 50
-      profile_velocity: 20
+      profile_velocity: 200
       position_p_gain: 800
       position_i_gain: 0
       position_d_gain: 0
@@ -111,6 +106,7 @@ dynamixels:
       position_d_gain: 4600
       feedforward_1st_gain: 0
       feedforward_2nd_gain: 0
+      goal_torque: 0.01
     arm_8_gripper_right_joint:
     # TODO: goal current
       position_p_gain: 800
@@ -118,7 +114,11 @@ dynamixels:
       position_d_gain: 4600
       feedforward_1st_gain: 0
       feedforward_2nd_gain: 0
-  # publish_registers:
-  #   present_temperature: 
-  #     topic: /dynamixels/temperature
-  #     frequency: 10 # Hz
+      goal_torque: 0.01
+  publish_registers:
+    present_temperature: 
+      topic: temperature
+      frequency: 5 # Hz
+    shutdown:
+      topic: shutdown
+      frequency: 5 # Hz 

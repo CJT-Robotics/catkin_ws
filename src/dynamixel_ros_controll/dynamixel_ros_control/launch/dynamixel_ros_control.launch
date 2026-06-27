@@ -4,6 +4,8 @@
     <rosparam file="$(find dynamixel_ros_control)/config/controllers.yaml" command="load"/>
 
     <remap from="joint_states" to="joint_states_raw" />
+    <remap from="controller_manager_node/estop" to="estop" />
+
 
     <node pkg="dynamixel_ros_control" type="dynamixel_controller_manager_node" name="controller_manager_node" output="screen" respawn="false" clear_params="true">
       <rosparam file="$(find dynamixel_ros_control)/config/config.yaml" command="load" />
