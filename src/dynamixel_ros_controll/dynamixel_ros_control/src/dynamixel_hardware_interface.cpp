@@ -239,13 +239,13 @@ void DynamixelHardwareInterface::read(const ros::Time& time, const ros::Duration
   }
   readRegisterValues();
 
-  for (Joint& joint : joints_) {
-    if (joint.name == "arm_4_wrist_joint") {
-      joint.current_state.position /= 1.5;
-      joint.current_state.velocity /= 1.5;
-      joint.current_state.effort   /= 1.5;
-    }
-  }
+  // for (Joint& joint : joints_) {
+  //   if (joint.name == "arm_4_wrist_joint") {
+  //     joint.current_state.position /= 1.5;
+  //     joint.current_state.velocity /= 1.5;
+  //     joint.current_state.effort   /= 1.5;
+  //   }
+  // }
 
   if (first_read_) {
     first_read_ = false;
