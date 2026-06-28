@@ -8,7 +8,7 @@ time_translator:
     switch_time: 150
 dynamixels:
   port_info:
-    port_name: /dev/dynamixel
+    port_name: /dev/dynamixel_u2d2
     protocol_version: 2
     baud_rate: 57600
   read_values: # write values are given by the control mode
@@ -34,16 +34,12 @@ dynamixels:
     arm_6_roll_joint:
       id: 8
       control_mode: extended_position
-    arm_7_gripper_left_joint:
+    arm_7_gripper_joint_2:
       id: 9
       control_mode: current_based_position
-    arm_8_gripper_right_joint:
+    arm_7_gripper_joint_1:
       id: 10
       control_mode: current_based_position
-    # yaw_joint: #yaw und pitch für den Kameraturm
-    #   id: 20
-    # pitch_joint:
-    #   id: 21
   write_registers:
     arm_1_waist_joint:
       profile_acceleration: 30
@@ -99,22 +95,22 @@ dynamixels:
       position_d_gain: 0
       feedforward_1st_gain: 0
       feedforward_2nd_gain: 0 
-    arm_7_gripper_left_joint:
+    arm_7_gripper_joint_2:
     # TODO: goal current
       position_p_gain: 800
       position_i_gain: 0
       position_d_gain: 4600
       feedforward_1st_gain: 0
       feedforward_2nd_gain: 0
-      goal_torque: 0.01
-    arm_8_gripper_right_joint:
+      goal_torque: 0.2
+    arm_7_gripper_joint_1:
     # TODO: goal current
       position_p_gain: 800
       position_i_gain: 0
       position_d_gain: 4600
       feedforward_1st_gain: 0
       feedforward_2nd_gain: 0
-      goal_torque: 0.01
+      goal_torque: 0.2
   publish_registers:
     present_temperature: 
       topic: temperature

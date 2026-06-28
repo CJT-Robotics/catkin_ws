@@ -1,0 +1,41 @@
+debug: false
+control_rate: 20.0 
+torque_on_startup: true
+torque_off_on_shutdown: true
+time_translator:
+  device_time:
+    filter_algo: 1
+    switch_time: 150
+dynamixels:
+  port_info:
+    port_name: /dev/dynamixel_opencr
+    protocol_version: 2
+    baud_rate: 57600
+  read_values: # write values are given by the control mode
+    read_position: true
+    read_velocity: false
+    read_effort: false
+  control_mode: position
+  device_info: # read/write all devices with one packet
+    pitch_joint:
+      id: 20
+    yaw_joint:
+      id: 21
+  write_registers:
+    pitch_joint:
+      profile_acceleration: 15
+      profile_velocity: 10
+      position_p_gain: 800
+      position_i_gain: 0
+      position_d_gain: 0
+    yaw_joint:
+      profile_acceleration: 15
+      profile_velocity: 10
+      position_p_gain: 800
+      position_i_gain: 0
+      position_d_gain: 0
+  publish_registers:
+    present_temperature: 
+      topic: /dynamixels/temperature
+      frequency: 10 # Hz
+      

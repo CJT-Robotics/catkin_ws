@@ -26,13 +26,13 @@ arm_6_roll_joint_position_controller:
   type: "position_controllers/JointPositionController"
   joint: arm_6_roll_joint
 
-arm_7_gripper_left_joint_position_controller:
+arm_7_gripper_joint_2_joint_position_controller:
   type: "position_controllers/JointPositionController"
-  joint: arm_7_gripper_left_joint
+  joint: arm_7_gripper_joint_2
 
-arm_8_gripper_right_joint_position_controller:
+arm_7_gripper_joint_1_joint_position_controller:
   type: "position_controllers/JointPositionController"
-  joint: arm_8_gripper_right_joint
+  joint: arm_7_gripper_joint_1
 
 
 
