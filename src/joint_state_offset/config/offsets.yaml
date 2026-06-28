@@ -5,5 +5,5 @@ offsets: # offsets for the home positions of the dynamixels in radians
   arm_4_wrist_joint: -3.1416 #-4.9102 #-2.0882
   arm_5_yawpitch_joint: -3.1416
   arm_6_roll_joint: -3.1416
-  arm_7_gripper_left_joint: -3.1416
-  arm_8_gripper_right_joint: -3.1416
+  arm_7_gripper_joint_2_joint: -3.1416
+  arm_7_gripper_joint_1_joint: -3.1416
