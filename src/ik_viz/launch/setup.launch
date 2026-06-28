@@ -1,7 +1,0 @@
-<launch>
-  <param name="robot_description" command="$(find xacro)/xacro '$(find error404_description)/urdf/robot.urdf.xacro'" />
-
-  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
-
-  <node name="arm_ik_sim" pkg="ik_viz" type="ik_node.py" output="screen" />
-</launch>
