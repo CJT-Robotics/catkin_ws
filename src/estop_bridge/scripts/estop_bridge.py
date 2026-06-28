@@ -12,6 +12,7 @@ def main():
     rospy.init_node("estop_bridge")
 
     pub = rospy.Publisher("estop", Bool, queue_size=1)
+    pub2 = rospy.Publisher("camera_tower/estop", Bool, queue_size=1)
 
     estop = True
     last_rx = rospy.Time(0)
@@ -40,6 +41,7 @@ def main():
             estop = True
 
         pub.publish(estop)
+        pub2.publish(estop)
         rate.sleep()
 
 
