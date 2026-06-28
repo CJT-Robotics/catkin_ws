@@ -27,6 +27,8 @@ class JointMonitorPlugin(Plugin):
 		"arm_4_wrist_joint",
 		"arm_5_yawpitch_joint",
 		"arm_6_roll_joint",
+		"arm_7_gripper_joint_1_joint",
+		"arm_7_gripper_joint_2_joint",
 	]
 
 	def __init__(self, context):
