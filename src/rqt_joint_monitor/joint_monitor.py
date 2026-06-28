@@ -19,7 +19,7 @@ class _SignalBridge(QObject):
 
 
 class JointMonitorPlugin(Plugin):
-	TOPIC_NAME = "/cjt/joint_states_raw"
+	TOPIC_NAME = "joint_states_raw"
 	TARGET_JOINTS = [
 		"arm_1_waist_joint",
 		"arm_2_shoulder_joint",
@@ -37,7 +37,7 @@ class JointMonitorPlugin(Plugin):
 		self._bridge.data_received.connect(self._update_rows)
 
 		self._configured_max_effort = max(
-			1e-3, abs(float(rospy.get_param("~max_effort", 0.05)))
+			1e-3, abs(float(rospy.get_param("~max_effort", 2.1)))
 		)
 		self._auto_scale_max_effort = bool(
 			rospy.get_param("~auto_scale_max_effort", False)
