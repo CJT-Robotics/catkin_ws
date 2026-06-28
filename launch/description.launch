@@ -1,6 +1,6 @@
 <launch>
   <arg name="lidar" default="true" />
-  <arg name="camera" default="true" />
+  <arg name="camera" default="false" />
   <arg name="arm" default="true" />
   
   <arg name="use_gui" default="false" />
@@ -13,9 +13,10 @@
                   load_camera_gimbal:=$(arg camera) 
                   load_arm:=$(arg arm)" />
 
-  <node unless="$(arg use_gui)" name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" />
-
   <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" output="screen">
     <param name="publish_frequency" type="double" value="50.0" />
   </node>
+
+  <node name="arm_ik_sim" pkg="ik_viz" type="ik_node.py" output="screen" />
+  
 </launch>
