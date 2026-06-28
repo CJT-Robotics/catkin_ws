@@ -1,5 +1,5 @@
 #!/bin/bash
-s
+
 declare -A subtrees=(
     ["src/DynamixelSDK"]="git@github.com:CJT-Robotics/DynamixelSDK.git|noetic"
     ["src/FAST_LIO"]="git@github.com:CJT-Robotics/FAST_LIO.git|main"
