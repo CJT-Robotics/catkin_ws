@@ -1,0 +1,10 @@
+<launch>
+    <node pkg="joint_state_offset"
+          type="joint_state_offset.py"
+          name="joint_state_offset"
+          output="screen">
+
+        <rosparam command="load"
+                  file="$(find joint_state_offset)/config/offsets.yaml"/>
+    </node>
+</launch>
