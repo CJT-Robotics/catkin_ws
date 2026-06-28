@@ -34,10 +34,10 @@ dynamixels:
     arm_6_roll_joint:
       id: 8
       control_mode: extended_position
-    arm_7_gripper_joint_2:
+    arm_7_gripper_joint_2_joint:
       id: 9
       control_mode: current_based_position
-    arm_7_gripper_joint_1:
+    arm_7_gripper_joint_1_joint:
       id: 10
       control_mode: current_based_position
   write_registers:
@@ -95,7 +95,7 @@ dynamixels:
       position_d_gain: 0
       feedforward_1st_gain: 0
       feedforward_2nd_gain: 0 
-    arm_7_gripper_joint_2:
+    arm_7_gripper_joint_2_joint:
     # TODO: goal current
       position_p_gain: 800
       position_i_gain: 0
@@ -103,7 +103,9 @@ dynamixels:
       feedforward_1st_gain: 0
       feedforward_2nd_gain: 0
       goal_torque: 0.2
-    arm_7_gripper_joint_1:
+      max_position_limit: 3.70 # gripper closed
+      min_position_limit: 1.38 # gripper open
+    arm_7_gripper_joint_1_joint:
     # TODO: goal current
       position_p_gain: 800
       position_i_gain: 0
@@ -111,6 +113,8 @@ dynamixels:
       feedforward_1st_gain: 0
       feedforward_2nd_gain: 0
       goal_torque: 0.2
+      max_position_limit: 4.89 # gripper open
+      min_position_limit: 2.60 # gripper closed
   publish_registers:
     present_temperature: 
       topic: temperature
