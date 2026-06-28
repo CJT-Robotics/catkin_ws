@@ -41,21 +41,21 @@
 
 
     <!-- Channel assignment to motor mounting -->
-    <param name="idFrontLeft"   value="0"/> <!-- JA-->
+    <param name="idFrontLeft"   value="3"/> <!-- JA-->
     <param name="chFrontLeft"   value ="1"/> <!-- JA-->
-    <param name="idFrontRight"  value="3"/> <!-- JA-->
+    <param name="idFrontRight"  value="0"/> <!-- JA-->
     <param name="chFrontRight"  value="1"/> <!-- JA-->
-    <param name="idCenterFrontLeft"  value="1"/>  <!-- JA-->
+    <param name="idCenterFrontLeft"  value="2"/>  <!-- JA-->
     <param name="chCenterFrontLeft"  value="1"/>  <!-- JA-->
-    <param name="idCenterFrontRight" value="2"/> <!-- JA-->
+    <param name="idCenterFrontRight" value="1"/> <!-- JA-->
     <param name="chCenterFrontRight" value="1"/> <!-- JA-->
-    <param name="idCenterRearLeft"  value="1"/> <!-- JA-->
+    <param name="idCenterRearLeft"  value="2"/> <!-- JA-->
     <param name="chCenterRearLeft"  value="0"/> <!-- JA-->
-    <param name="idCenterRearRight" value="2"/> <!-- JA-->
+    <param name="idCenterRearRight" value="1"/> <!-- JA-->
     <param name="chCenterRearRight" value="0"/> <!-- JA-->
-    <param name="idRearLeft"    value="0"/> <!-- JA-->
+    <param name="idRearLeft"    value="3"/> <!-- JA-->
     <param name="chRearLeft"    value="0"/> <!-- JA-->
-    <param name="idRearRight"   value="3"/> <!-- JA-->
+    <param name="idRearRight"   value="0"/> <!-- JA-->
     <param name="chRearRight"   value="0"/> <!-- JA-->
     
     <!-- Polarity parameter, accepted values are 1 and -1. -->
