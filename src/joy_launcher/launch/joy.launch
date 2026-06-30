@@ -1,9 +1,7 @@
 <?xml version="1.0"?>
 <launch>
-  <group ns="cjt">
-    <node pkg="joy" type="joy_node" name="joy_node" output="screen">
-      <param name="autorepeat_rate" value="10.0" />
-      <param name="dev" value="/dev/input/logitech" />
-    </node>
-  </group>
+  <node pkg="joy" type="joy_node" name="joy_node" output="screen">
+    <param name="autorepeat_rate" value="10.0" />
+    <param name="dev" value="/dev/input/logitech" />
+  </node>
 </launch>
