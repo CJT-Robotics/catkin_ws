@@ -4,7 +4,7 @@
 			type="joint_monitor_plugin.joint_monitor.JointMonitorPlugin"
 			base_class_type="rqt_gui_py::Plugin">
 		<description>
-			Visualize effort as zero-centered bars and velocity as numbers for robot joints.
+			Joint Effort Monitor
 		</description>
 		<qtgui>
 		<group>
@@ -14,7 +14,6 @@
 			<label>Joint Effort Monitor</label>
 			<title>Joint Effort Monitor</title>
 			<icon>res/favicon.png</icon>
-			<statustip>Monitor joint effort and velocity from /cjt/joint_states</statustip>
 		</qtgui>
 	</class>
 </library>
