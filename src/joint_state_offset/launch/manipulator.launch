@@ -1,0 +1,4 @@
+<launch>
+    <include file="$(find joint_state_offset)/launch/joint_state_offset.launch" />
+    <include file="$(find joint_state_offset)/launch/joint_state_to_commands.launch" />
+</launch>

@@ -1,4 +1,4 @@
 <launch>
-  <include file="$(find dynamixel_ros_control)/launch/dynamixel_ros_control.launch" />
+  <include file="$(find dynamixel_ros_control)/launch/camera_tower.launch" />
   <node name="joy_to_joint_cmd_node" pkg="dynamixel_controller" type="joy_to_joint_cmd.py" output="screen"></node>
 </launch>
