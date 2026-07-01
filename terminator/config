@@ -4,7 +4,6 @@
 [profiles]
   [[default]]
     cursor_color = "#aaaaaa"
-    scrollback_infinite = True
 [layouts]
   [[default]]
     [[[window0]]]
@@ -14,7 +13,174 @@
       type = Terminal
       parent = window0
       profile = default
-  [[RoboCup26]]
+      command = ""
+  [[Victim]]
+    [[[child0]]]
+      type = Window
+      parent = ""
+      order = 0
+      position = 56:27
+      maximised = True
+      fullscreen = False
+      size = 1864, 1016
+      title = cjt-robotics@RTX3050: ~
+      last_active_window = True
+    [[[child1]]]
+      type = Notebook
+      parent = child0
+      order = 0
+      labels = None, None, None
+      last_active_term = 359ae6cf-ad1d-409a-9f42-d5ab4b93d465, 49299cb9-ff70-47dc-a49c-7b1ee7ab7ce3, 46c63f77-a04f-4a16-a948-8b5210c5d939
+      active_page = 0
+    [[[child2]]]
+      type = VPaned
+      parent = child1
+      order = 0
+      position = 487
+      ratio = 0.5010288065843621
+    [[[child3]]]
+      type = HPaned
+      parent = child2
+      order = 0
+      position = 929
+      ratio = 0.5002692514808832
+    [[[terminal4]]]
+      type = Terminal
+      parent = child3
+      order = 0
+      profile = default
+      title = joy & spacenav
+      uuid = 359ae6cf-ad1d-409a-9f42-d5ab4b93d465
+    [[[terminal5]]]
+      type = Terminal
+      parent = child3
+      order = 1
+      profile = default
+      title = rqt_1
+      uuid = 4ed00796-1854-4eaa-9f2b-5d7226dcdaeb
+    [[[child6]]]
+      type = HPaned
+      parent = child2
+      order = 1
+      position = 931
+      ratio = 0.5013462574044157
+    [[[terminal7]]]
+      type = Terminal
+      parent = child6
+      order = 0
+      profile = default
+      title = rtp_receiver
+      uuid = 048f95df-7b35-413d-b73f-fad16a0520d9
+    [[[terminal8]]]
+      type = Terminal
+      parent = child6
+      order = 1
+      profile = default
+      title = rqt_2
+      uuid = cda27ada-80a1-4cba-97bf-5a82f75a8f27
+    [[[child9]]]
+      type = HPaned
+      parent = child1
+      order = 1
+      position = 929
+      ratio = 0.5002692514808832
+    [[[child10]]]
+      type = VPaned
+      parent = child9
+      order = 0
+      position = 487
+      ratio = 0.5010288065843621
+    [[[terminal11]]]
+      type = Terminal
+      parent = child10
+      order = 0
+      profile = default
+      title = dynamixel_control
+      uuid = 3a1a95fc-b993-48aa-917c-78c010fd538b
+      command = ssh robot@192.168.0.91; bash
+    [[[terminal12]]]
+      type = Terminal
+      parent = child10
+      order = 1
+      profile = default
+      title = skid_steering
+      uuid = 45729648-10d2-496b-906f-92dd97803080
+      command = ssh robot@192.168.0.91; bash
+      directory = ""
+    [[[child13]]]
+      type = VPaned
+      parent = child9
+      order = 1
+      position = 486
+      ratio = 0.5
+    [[[terminal14]]]
+      type = Terminal
+      parent = child13
+      order = 0
+      profile = default
+      title = dynamixel_communication
+      uuid = 03a31cf7-bc5b-478a-9902-640cd33f99b2
+      command = ssh robot@192.168.0.91; bash
+      directory = ""
+    [[[terminal15]]]
+      type = Terminal
+      parent = child13
+      order = 1
+      profile = default
+      title = error404
+      uuid = 49299cb9-ff70-47dc-a49c-7b1ee7ab7ce3
+      command = ssh robot@192.168.0.91; bash
+    [[[child16]]]
+      type = HPaned
+      parent = child1
+      order = 2
+      position = 929
+      ratio = 0.5002692514808832
+    [[[child17]]]
+      type = VPaned
+      parent = child16
+      order = 0
+      position = 487
+      ratio = 0.5010288065843621
+    [[[terminal18]]]
+      type = Terminal
+      parent = child17
+      order = 0
+      profile = default
+      title = cv
+      uuid = 46c63f77-a04f-4a16-a948-8b5210c5d939
+      command = ssh robot@192.168.0.91; bash
+    [[[terminal19]]]
+      type = Terminal
+      parent = child17
+      order = 1
+      profile = default
+      title = hall
+      uuid = a15db410-a1b4-40e3-94e7-2619421df2df
+      command = ssh robot@192.168.0.91; bash
+    [[[child20]]]
+      type = VPaned
+      parent = child16
+      order = 1
+      position = 486
+      ratio = 0.5
+    [[[terminal21]]]
+      type = Terminal
+      parent = child20
+      order = 0
+      profile = default
+      title = micro
+      uuid = 15f5e474-4105-47b4-a7ec-69ab4a2cdac2
+      command = ssh robot@192.168.0.91; bash
+    [[[terminal22]]]
+      type = Terminal
+      parent = child20
+      order = 1
+      profile = default
+      title = lautsprecher
+      uuid = 6e188bf1-12d6-4a01-b0c4-3dcc95158873
+      command = ssh robot@192.168.0.91; bash
+  [[Dext]]
     [[[child0]]]
       type = Window
       parent = ""
@@ -30,7 +196,7 @@
       parent = child0
       order = 0
       labels = None, None
-      last_active_term = 957093de-1c8f-4dfa-b128-ac876f7dd568, 08a8650b-558f-40bc-a931-96f2f1d5cb8d
+      last_active_term = b46eed3f-710a-4be7-b987-ba90466051a7, 833b4997-2a9a-492f-9bcd-4956e73f9df6
       active_page = 1
     [[[child2]]]
       type = HPaned
@@ -49,16 +215,15 @@
       parent = child3
       order = 0
       profile = default
-      title = JOY
-      uuid = c65932e1-7fce-4259-9623-93b1ac4d2da9
-      command = ""
+      title = joy & spacenav
+      uuid = 7f442ac7-4356-4247-acad-5db3d3d103e1
     [[[terminal5]]]
       type = Terminal
       parent = child3
       order = 1
       profile = default
-      title = GUI
-      uuid = 957093de-1c8f-4dfa-b128-ac876f7dd568
+      title = rtp
+      uuid = b46eed3f-710a-4be7-b987-ba90466051a7
     [[[child6]]]
       type = VPaned
       parent = child2
@@ -70,27 +235,27 @@
       parent = child6
       order = 0
       profile = default
-      title = UDP
-      uuid = e019edcb-c55b-4a1d-8774-b674c14b5aea
+      title = rqt
+      uuid = 60b477fb-429f-48c2-942d-e44fb218ed45
     [[[terminal8]]]
       type = Terminal
       parent = child6
       order = 1
       profile = default
-      title = CV
-      uuid = 985f8f88-ea24-4f90-8c06-3d80e6e4250c
+      title = rqt
+      uuid = e0378234-169b-4484-9adc-2584c4613c8c
     [[[child9]]]
-      type = HPaned
+      type = VPaned
       parent = child1
       order = 1
-      position = 928
-      ratio = 0.49973074851911686
-    [[[child10]]]
-      type = VPaned
-      parent = child9
-      order = 0
       position = 486
       ratio = 0.5
+    [[[child10]]]
+      type = HPaned
+      parent = child9
+      order = 0
+      position = 928
+      ratio = 0.49973074851911686
     [[[child11]]]
       type = HPaned
       parent = child10
@@ -102,90 +267,110 @@
       parent = child11
       order = 0
       profile = default
-      title = ROSCORE & SKID_STEERING
-      uuid = 08a8650b-558f-40bc-a931-96f2f1d5cb8d
-      command = ssh cjt@192.168.1.91; bash
+      title = skid
+      uuid = 833b4997-2a9a-492f-9bcd-4956e73f9df6
+      command = ssh robot@192.168.0.91; bash
     [[[terminal13]]]
       type = Terminal
       parent = child11
       order = 1
       profile = default
-      title = LIVOX
-      uuid = dc6ffff5-0386-40aa-94f9-c61695155255
-      command = ssh cjt@192.168.1.91; bash
-    [[[child14]]]
-      type = HPaned
+      title = rtp
+      uuid = 2b004b53-fa9d-4f8f-ba0b-a91551f6b356
+      command = ssh robot@192.168.0.91; bash
+    [[[terminal14]]]
+      type = Terminal
       parent = child10
       order = 1
-      position = 462
-      ratio = 0.5005417118093174
-    [[[terminal15]]]
-      type = Terminal
-      parent = child14
-      order = 0
       profile = default
-      title = WAVESHARE
-      uuid = f87b7190-151b-4d2b-a556-699f378029f8
-      command = ssh cjt@192.168.1.91; bash
-    [[[terminal16]]]
-      type = Terminal
-      parent = child14
-      order = 1
-      profile = default
-      title = DYNAMIXEL
-      uuid = 10869bae-c4a4-440d-a4a5-db379ab5bc87
-      command = ssh cjt@192.168.1.91; bash
-    [[[child17]]]
-      type = VPaned
+      title = livox
+      uuid = 4ec01358-2c32-4c31-939f-acef1c23ba71
+      command = ssh robot@192.168.0.91; bash
+    [[[child15]]]
+      type = HPaned
       parent = child9
       order = 1
-      position = 486
-      ratio = 0.5
-    [[[child18]]]
+      position = 928
+      ratio = 0.49973074851911686
+    [[[terminal16]]]
+      type = Terminal
+      parent = child15
+      order = 0
+      profile = default
+      title = dynamixel_control
+      uuid = d461e043-160c-47f2-a576-331cb995332c
+      command = ssh robot@192.168.0.91; bash
+    [[[terminal17]]]
+      type = Terminal
+      parent = child15
+      order = 1
+      profile = default
+      title = dynamixel_comms
+      uuid = a7367e59-5dd5-415a-ab34-18de92584526
+      command = ssh robot@192.168.0.91; bash
+  [[Motors]]
+    [[[child0]]]
+      type = Window
+      parent = ""
+      order = 0
+      position = 56:27
+      maximised = True
+      fullscreen = False
+      size = 1864, 1016
+      title = robot@robot-cjt: ~
+      last_active_term = 21cd7ab8-1183-4e93-aae5-8880b057e1f4
+      last_active_window = True
+    [[[child1]]]
       type = HPaned
-      parent = child17
+      parent = child0
       order = 0
-      position = 464
-      ratio = 0.5
-    [[[terminal19]]]
-      type = Terminal
-      parent = child18
+      position = 925
+      ratio = 0.4975793437331899
+    [[[child2]]]
+      type = VPaned
+      parent = child1
       order = 0
-      profile = default
-      title = UDP1
-      uuid = 3bdae4b1-a264-4884-adce-50247232bc2f
-      command = ssh cjt@192.168.1.91; bash
-    [[[terminal20]]]
+      position = 503
+      ratio = 0.49752720079129575
+    [[[terminal3]]]
       type = Terminal
-      parent = child18
-      order = 1
-      profile = default
-      title = UDP2
-      uuid = f59cba4f-05fd-4cd5-88f9-0b095bdac1b1
-      command = ssh cjt@192.168.1.91; bash
-    [[[child21]]]
-      type = HPaned
-      parent = child17
-      order = 1
-      position = 464
-      ratio = 0.5
-    [[[terminal22]]]
-      type = Terminal
-      parent = child21
+      parent = child2
       order = 0
       profile = default
-      title = THERMAL
-      uuid = d14c583a-1c15-4857-9477-f24738e2937c
-      command = ssh cjt@192.168.1.91; bash
-    [[[terminal23]]]
+      title = error404
+      uuid = 21cd7ab8-1183-4e93-aae5-8880b057e1f4
+      command = ssh robot@192.168.0.91; bash
+    [[[terminal4]]]
       type = Terminal
-      parent = child21
+      parent = child2
       order = 1
       profile = default
-      title = AUDIO
-      uuid = 882ebe66-1092-4e51-a8b8-c40b837ec3c4
-      command = ssh cjt@192.168.1.91; bash
-  [[MAZE RC26]]
+      title = skid & dynamixel
+      uuid = 3ca20c9c-0045-405e-a4f0-2db0fc22ed23
+      command = ssh robot@192.168.0.91; bash
+    [[[child5]]]
+      type = VPaned
+      parent = child1
+      order = 1
+      position = 506
+      ratio = 0.5004945598417408
+    [[[terminal6]]]
+      type = Terminal
+      parent = child5
+      order = 0
+      profile = default
+      title = estop
+      uuid = 7a135e0b-7645-4785-b918-0e6b7115d094
+      command = ssh robot@192.168.0.91; bash
+    [[[terminal7]]]
+      type = Terminal
+      parent = child5
+      order = 1
+      profile = default
+      title = dynamixel communication
+      uuid = 6e06dbeb-86ae-44f7-9324-108800a1fb84
+      command = ssh robot@192.168.0.91; bash
+  [[Laptop]]
     [[[child0]]]
       type = Window
       parent = ""
@@ -195,182 +380,170 @@
       fullscreen = False
       size = 1864, 1016
       title = cjt-robotics@RTX3050: ~
+      last_active_term = 48ea9432-aebc-48b2-a418-555c4d13ab3d
       last_active_window = True
     [[[child1]]]
-      type = Notebook
+      type = HPaned
       parent = child0
       order = 0
-      labels = None, None
-      last_active_term = 5f9b26da-406d-49bc-aa92-d2f6cb16c438, 3f48533e-6289-4641-830c-8cbb5c5c0b81
-      active_page = 0
+      position = 925
+      ratio = 0.4975793437331899
     [[[child2]]]
       type = VPaned
       parent = child1
       order = 0
-      position = 486
-      ratio = 0.5
+      position = 503
+      ratio = 0.49752720079129575
     [[[child3]]]
       type = HPaned
       parent = child2
       order = 0
-      position = 693
-      ratio = 0.37318255250403876
+      position = 458
+      ratio = 0.49782608695652175
     [[[terminal4]]]
       type = Terminal
       parent = child3
       order = 0
       profile = default
-      title = GUI
-      uuid = 5f9b26da-406d-49bc-aa92-d2f6cb16c438
-      command = ""
-    [[[child5]]]
-      type = HPaned
+      title = rqt
+      uuid = 48ea9432-aebc-48b2-a418-555c4d13ab3d
+    [[[terminal5]]]
+      type = Terminal
       parent = child3
       order = 1
-      position = 574
-      ratio = 0.4935511607910576
+      profile = default
+      title = rqt
+      uuid = 8b47dfd4-df9f-4371-a78c-1293fc6378c6
     [[[terminal6]]]
       type = Terminal
-      parent = child5
-      order = 0
-      profile = default
-      title = UDP
-      uuid = 9c5456ff-1ef1-4d18-8c2e-fd47300693f1
-      command = ""
-    [[[terminal7]]]
-      type = Terminal
-      parent = child5
+      parent = child2
       order = 1
       profile = default
-      title = JOY
-      uuid = 91ed3e79-ea10-49af-a82f-6578fd2275ff
+      title = multiaudio
+      uuid = 60aee68b-8ca0-40f1-8b6f-53040801f40e
+    [[[child7]]]
+      type = VPaned
+      parent = child1
+      order = 1
+      position = 503
+      ratio = 0.49752720079129575
+    [[[terminal8]]]
+      type = Terminal
+      parent = child7
+      order = 0
+      profile = default
+      title = spacenav & joy
+      uuid = c0718216-bc4b-4b57-85ed-7d14e754ecd9
+    [[[terminal9]]]
+      type = Terminal
+      parent = child7
+      order = 1
+      profile = default
+      title = rtp_receiver
+      uuid = 1193a496-8e21-4329-be0c-c9a8518e4077
       command = ""
-    [[[child8]]]
+  [[Sensors]]
+    [[[child0]]]
+      type = Window
+      parent = ""
+      order = 0
+      position = 56:27
+      maximised = True
+      fullscreen = False
+      size = 1864, 1016
+      title = cjt-robotics@RTX3050: ~
+      last_active_term = 3c21d0f3-3834-4b33-b743-5b1dc0696712
+      last_active_window = True
+    [[[child1]]]
+      type = HPaned
+      parent = child0
+      order = 0
+      position = 1271
+      ratio = 0.6837009144701452
+    [[[child2]]]
+      type = VPaned
+      parent = child1
+      order = 0
+      position = 505
+      ratio = 0.49950544015825915
+    [[[child3]]]
+      type = HPaned
+      parent = child2
+      order = 0
+      position = 623
+      ratio = 0.4921011058451817
+    [[[terminal4]]]
+      type = Terminal
+      parent = child3
+      order = 0
+      profile = default
+      title = fastlio
+      uuid = 460f1c9d-f133-43d3-85a8-6847c84842f6
+      command = ssh robot@192.168.0.91; bash
+    [[[terminal5]]]
+      type = Terminal
+      parent = child3
+      order = 1
+      profile = default
+      title = libseek
+      uuid = 7b4a4585-c9b2-4bc2-bfea-77bb93e14a7f
+      command = ssh robot@192.168.0.91; bash
+    [[[child6]]]
       type = HPaned
       parent = child2
       order = 1
-      position = 692
-      ratio = 0.3726440495422725
+      position = 636
+      ratio = 0.5023696682464455
+    [[[terminal7]]]
+      type = Terminal
+      parent = child6
+      order = 0
+      profile = default
+      title = multiaudio
+      uuid = fca3067f-9468-477f-be0a-d2e309e9cc17
+      command = ssh robot@192.168.0.91; bash
+    [[[child8]]]
+      type = VPaned
+      parent = child6
+      order = 1
+      position = 252
+      ratio = 0.499009900990099
     [[[terminal9]]]
       type = Terminal
       parent = child8
       order = 0
       profile = default
-      title = MAPPER
-      uuid = 73861aed-c015-4b77-abe1-a4dbcb6101da
-      command = ""
-    [[[child10]]]
-      type = HPaned
+      title = relay
+      uuid = adfb4041-9fcc-4174-9290-287c21d8829f
+      command = ssh robot@192.168.0.91; bash
+    [[[terminal10]]]
+      type = Terminal
       parent = child8
       order = 1
-      position = 578
-      ratio = 0.4965635738831615
-    [[[terminal11]]]
-      type = Terminal
-      parent = child10
-      order = 0
       profile = default
-      title = POI_MAPPER / MAZE.LAUNCH
-      uuid = acc65cb8-e4e3-4671-9716-b02bb4c3d36c
-      command = ""
-    [[[terminal12]]]
-      type = Terminal
-      parent = child10
-      order = 1
-      profile = default
-      title = SAVE_MAP & SAVEGEOTIFF
-      uuid = 2cb6c4d8-bcc1-4ac2-ac3f-a8b6b2a148cd
-      command = ""
-    [[[child13]]]
+      title = cv
+      uuid = 3c21d0f3-3834-4b33-b743-5b1dc0696712
+      command = ssh robot@192.168.0.91; bash
+    [[[child11]]]
       type = VPaned
       parent = child1
       order = 1
-      position = 486
-      ratio = 0.5
-    [[[child14]]]
-      type = HPaned
-      parent = child13
-      order = 0
-      position = 572
-      ratio = 0.3080236941303177
-    [[[child15]]]
-      type = HPaned
-      parent = child14
-      order = 0
-      position = 284
-      ratio = 0.5008818342151675
-    [[[terminal16]]]
+      position = 505
+      ratio = 0.49950544015825915
+    [[[terminal12]]]
       type = Terminal
-      parent = child15
+      parent = child11
       order = 0
       profile = default
-      title = ROSCORE & SKID_STEERING
-      uuid = 0951915e-f91a-43c2-b7e3-1dd1766443fb
-      command = ssh cjt@192.168.1.91; bash
-    [[[terminal17]]]
+      title = rtp sender
+      uuid = 2d5b7f35-7d6c-4cca-91f3-f3173065b326
+      command = ssh robot@192.168.0.91; bash
+    [[[terminal13]]]
       type = Terminal
-      parent = child15
+      parent = child11
       order = 1
       profile = default
-      title = JOY
-      uuid = 9269206d-90b7-4935-8f36-987a685ed4b7
-      command = ssh cjt@192.168.1.91; bash
-    [[[child18]]]
-      type = HPaned
-      parent = child14
-      order = 1
-      position = 635
-      ratio = 0.4945482866043614
-    [[[terminal19]]]
-      type = Terminal
-      parent = child18
-      order = 0
-      profile = default
-      title = LIVOX
-      uuid = 3f48533e-6289-4641-830c-8cbb5c5c0b81
-      command = ssh cjt@192.168.1.91; bash
-    [[[terminal20]]]
-      type = Terminal
-      parent = child18
-      order = 1
-      profile = default
-      title = AUTONOMY MAP
-      uuid = abfece45-4d1e-4917-b4ae-8d210bc071d3
-      command = ssh cjt@192.168.1.91; bash
-    [[[child21]]]
-      type = HPaned
-      parent = child13
-      order = 1
-      position = 567
-      ratio = 0.3053311793214863
-    [[[terminal22]]]
-      type = Terminal
-      parent = child21
-      order = 0
-      profile = default
-      title = UDP
-      uuid = a33c128b-e284-4889-8550-4d18aeb49efe
-      command = ssh cjt@192.168.1.91; bash
-    [[[child23]]]
-      type = HPaned
-      parent = child21
-      order = 1
-      position = 643
-      ratio = 0.49883630721489525
-    [[[terminal24]]]
-      type = Terminal
-      parent = child23
-      order = 0
-      profile = default
-      title = FRONTIERS
-      uuid = be38de20-8118-4fba-9cde-68b9436a298e
-      command = ssh cjt@192.168.1.91; bash
-    [[[terminal25]]]
-      type = Terminal
-      parent = child23
-      order = 1
-      profile = default
-      title = FRONTIERS TO MAP
-      uuid = 59e95d05-f030-4d86-ab41-3c83f0960e46
-      command = ssh cjt@192.168.1.91; bash
+      title = magnetometer
+      uuid = da10715e-b970-4e27-a7ec-0721e035e289
+      command = ssh robot@192.168.0.91; bash
 [plugins]
