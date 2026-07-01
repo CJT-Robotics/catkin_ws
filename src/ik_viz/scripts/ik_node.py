@@ -3,7 +3,7 @@
 import rospy
 import tf2_ros
 import geometry_msgs.msg
-from geometry_msgs.msg import Twist
+from geometry_msgs.msg import Twist, PoseStamped
 from sensor_msgs.msg import Joy
 import tf.transformations as tf_trans
 import numpy as np
@@ -70,10 +70,15 @@ class TracIKInteractiveNode:
         self.auto_publish = False
         self.auto_pub_sub = rospy.Subscriber('ik_auto_publish', Bool, self.auto_pub_cb)
 
+        # --- Externe API: Pose Lesen und Setzen ---
+        self.pose_pub = rospy.Publisher('/cjt/ik_target_pose_get', PoseStamped, queue_size=1)
+        self.pose_sub = rospy.Subscriber('/cjt/ik_target_pose_set', PoseStamped, self.set_pose_cb)
+        # ------------------------------------------
+
         # --- SpaceMouse Konfiguration ---
-        self.spacenav_lin_speed = 0.1  
-        self.spacenav_ang_speed = 0.5   
-        self.spacenav_deadzone = 0.07   
+        self.spacenav_lin_speed = 0.1
+        self.spacenav_ang_speed = 0.5
+        self.spacenav_deadzone = 0.07
         
         self.invert_lin_x = False
         self.invert_lin_y = True
@@ -85,30 +90,29 @@ class TracIKInteractiveNode:
         # --- SpaceMouse Tasten & State Machine ---
         self.btn_idx_home = 6
         self.btn_idx_middle = 7
-        # self.btn_idx_left = 8
-        # self.btn_idx_right = 9
+        self.btn_idx_left = 8
+        self.btn_idx_right = 9
         self.btn_idx_custom = 14
 
         # --- Greifer Konfiguration ---
         self.gripper_joint_names = ["arm_7_gripper_joint_1_joint", "arm_7_gripper_joint_2_joint"]
-        self.btn_idx_gripper_open = 0   
-        self.btn_idx_gripper_close = 1  
+        self.btn_idx_gripper_open = 0
+        self.btn_idx_gripper_close = 1
         
         self.gripper_angle = 0.0
-        self.gripper_speed = 1.0  
-        self.gripper_min = np.radians(-30.0) 
-        self.gripper_max = np.radians(45.0)  
+        self.gripper_speed = 1.0
+        self.gripper_min = np.radians(-30.0)
+        self.gripper_max = np.radians(45.0)
         
         self.last_gripper_time = rospy.Time.now()
         rospy.Timer(rospy.Duration(0.05), self.gripper_update_cb) 
         # ----------------------------------
 
         # --- Fest definierte Posen (inkl. Greifer) ---
-        # Parameter: [Arm-Winkel in Grad], Greifer-Winkel in Grad
         self.angles_home   = self.create_angles([0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 100.0)
         self.angles_middle = self.create_angles([0.0, 35.0, 16.0, 0.0, 0.0, 0.0], 0.0)
-        # self.angles_left   = self.create_angles([140.0, 90.0, 20.0, 0.0, 80.0, 50.0], 100.0)
-        # self.angles_right  = self.create_angles([-160.0, 90.0, -50.0, 0.0, -80.0, -50.0], 100.0)
+        self.angles_left   = self.create_angles([140.0, 90.0, 20.0, 0.0, 80.0, 50.0], 100.0)
+        self.angles_right  = self.create_angles([-160.0, 90.0, -50.0, 0.0, -80.0, -50.0], 100.0)
         
         self.angles_custom = None 
         self.custom_btn_press_time = None
@@ -148,7 +152,6 @@ class TracIKInteractiveNode:
         self.create_interactive_marker()
 
     def create_angles(self, arm_angles_deg, gripper_deg):
-        """NEU: Speichert Arm- und Greiferwinkel zusammen in einem Dictionary."""
         return {
             'arm': [np.radians(a) for a in arm_angles_deg],
             'gripper': np.radians(gripper_deg)
@@ -159,6 +162,30 @@ class TracIKInteractiveNode:
         formatted_angles = [f"{a:6.1f}°" for a in deg_angles]
         gripper_deg = np.degrees(self.gripper_angle)
         rospy.loginfo_throttle(0.5, f"Ziel Gelenke: [{', '.join(formatted_angles)}] | Greifer: {gripper_deg:.1f}°")
+
+    def publish_current_pose(self, pose):
+        """Hilfsfunktion: Veröffentlicht die aktuelle Ziel-Pose."""
+        msg = PoseStamped()
+        msg.header.stamp = rospy.Time.now()
+        msg.header.frame_id = self.base_link
+        msg.pose = pose
+        self.pose_pub.publish(msg)
+
+    def set_pose_cb(self, msg):
+        """Callback: Setzt die Ziel-Pose von extern (Topic)."""
+        if self.is_home:
+            rospy.logwarn_throttle(1.0, "In Home-Position. Externes Setzen über Topic blockiert.")
+            return
+            
+        if rospy.Time.now() - self.last_ik_time < self.ik_cooldown:
+            return
+
+        # Marker aktualisieren
+        self.server.setPose("ik_target", msg.pose)
+        self.server.applyChanges()
+
+        # IK berechnen
+        self.execute_ik(msg.pose, "ik_target")
 
     def compute_fk(self, target_angles):
         ikpy_angles = [0.0] * len(self.fk_chain.links)
@@ -281,7 +308,6 @@ class TracIKInteractiveNode:
                         rospy.logwarn("In Home-Position. Custom-Button blockiert.")
                         continue
 
-                    # Speichert jetzt Arm- UND Greiferwinkel
                     if duration > 1.0 or self.angles_custom is None:
                         self.angles_custom = {
                             'arm': list(self.preview_angles),
@@ -300,7 +326,6 @@ class TracIKInteractiveNode:
                 elif i == self.btn_idx_home:
                     if self.is_home: continue 
                     
-                    # Abstand checken (nur bezogen auf den Arm)
                     diff_rad = np.array(self.preview_angles) - np.array(self.angles_middle['arm'])
                     max_err_deg = np.max(np.abs(np.degrees(diff_rad)))
                     
@@ -326,7 +351,6 @@ class TracIKInteractiveNode:
         self.last_buttons = list(msg.buttons)
 
     def jump_to_angles(self, target_data, name):
-        """NEU: Liest Arm- und Greiferwinkel aus dem Dictionary aus."""
         self.preview_angles = list(target_data['arm'])
         self.gripper_angle = target_data['gripper']
         
@@ -350,6 +374,7 @@ class TracIKInteractiveNode:
         self.ik_valid = True
         self.update_marker_color(self.ik_valid, "ik_target")
         self.publish_preview_tfs(fk_matrices)
+        self.publish_current_pose(p)
 
         rospy.loginfo(f"Fahre Position an: {name}")
         self.log_joint_angles()
@@ -489,6 +514,7 @@ class TracIKInteractiveNode:
                 self.update_marker_color(self.ik_valid, marker_name)
 
             self.publish_preview_tfs(fk_matrices)
+            self.publish_current_pose(target_pose)
             self.log_joint_angles()
 
             if self.auto_publish and self.approve_enabled:

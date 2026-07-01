@@ -3,47 +3,77 @@
 import rospy
 import serial
 from std_msgs.msg import Bool
+from std_srvs.srv import SetBool, SetBoolResponse
 
 PORT = "/dev/esp32"
 BAUD = 9600
 TIMEOUT_SEC = 0.2
 
-def main():
-    rospy.init_node("estop_bridge")
+class EstopBridge:
+    def __init__(self):
+        rospy.init_node("estop_bridge")
 
-    pub = rospy.Publisher("estop", Bool, queue_size=1)
-    pub2 = rospy.Publisher("camera_tower/estop", Bool, queue_size=1)
+        self.pub = rospy.Publisher("estop", Bool, queue_size=1)
 
-    estop = True
-    last_rx = rospy.Time(0)
+        self.hardware_estop = True
+        self.digital_estop = False  
+        
+        self.last_rx = rospy.Time(0)
 
-    ser = serial.Serial(PORT, BAUD, timeout=0.05)
-
-    rate = rospy.Rate(50)
-
-    while not rospy.is_shutdown():
+        self.srv = rospy.Service("~set_digital_estop", SetBool, self.handle_digital_estop)
 
         try:
-            line = ser.readline().decode("utf-8").strip()
-
-            if line == "1":
-                estop = False
-                last_rx = rospy.Time.now()
-
-            elif line == "0":
-                estop = True
-                last_rx = rospy.Time.now()
-
+            self.ser = serial.Serial(PORT, BAUD, timeout=0.05)
         except Exception as e:
-            rospy.logwarn_throttle(5.0, f"Serial error: {e}")
+            rospy.logerr(f"Konnte serielle Schnittstelle {PORT} nicht öffnen: {e}")
+            self.ser = None
 
-        if (rospy.Time.now() - last_rx).to_sec() > TIMEOUT_SEC:
-            estop = True
+    def handle_digital_estop(self, req):
+        if req.data:
+            self.digital_estop = True
+            msg = "True"
+        else:
+            self.digital_estop = False
+            msg = "False"
 
-        pub.publish(estop)
-        pub2.publish(estop)
-        rate.sleep()
+        return SetBoolResponse(success=True, message=msg)
 
+    def spin(self):
+        rate = rospy.Rate(50)
+
+        while not rospy.is_shutdown():
+            if self.ser and self.ser.is_open:
+                try:
+                    line = self.ser.readline().decode("utf-8").strip()
+
+                    if line == "1":
+                        if self.hardware_estop: 
+                            self.digital_estop = False 
+                        
+                        self.hardware_estop = False
+                        self.last_rx = rospy.Time.now()
+
+                    elif line == "0":
+                        self.hardware_estop = True
+                        self.last_rx = rospy.Time.now()
+
+                except Exception as e:
+                    rospy.logwarn_throttle(5.0, f"Serial error: {e}")
+            else:
+                self.hardware_estop = True
+
+            if (rospy.Time.now() - self.last_rx).to_sec() > TIMEOUT_SEC:
+                self.hardware_estop = True
+
+            combined_estop = self.hardware_estop or self.digital_estop
+
+            self.pub.publish(combined_estop)
+            
+            rate.sleep()
 
 if __name__ == "__main__":
-    main()
+    try:
+        bridge = EstopBridge()
+        bridge.spin()
+    except rospy.ROSInterruptException:
+        pass

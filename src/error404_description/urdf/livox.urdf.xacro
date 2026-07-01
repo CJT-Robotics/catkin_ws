@@ -8,7 +8,7 @@
 
         <link name="livox_frame">
             <visual>
-                <origin xyz="0 0 0" rpy="1.5708 0 1.5708" />
+                <origin xyz="0 0 0" rpy="1.5708 0 3.1416" />
                 <geometry>
                     <mesh filename="package://error404_meshes/meshes/livox_mid360.stl" scale="0.001 0.001 0.001" />
                 </geometry>
@@ -26,14 +26,16 @@
             <parent link="${parent}" />
             <child link="livox_frame" />
             <origin xyz="0.35 -0.022 0.19" rpy="0.5236 0 1.5708" />
+            <!-- <origin xyz="0.35 -0.022 0.19" rpy="1.0472  3.1416 -1.5708" /> -->
+            <!-- <origin xyz="0.35 -0.022 0.19" rpy="0.5236 0 1.5708" /> old wrong -->
         </joint>
 
-        <link name="body" />
+        <link name="astra" />
 
-        <joint name="livox_to_body_joint" type="fixed">
-            <parent link="livox_frame" />
-            <child link="body" />
-            <origin xyz="0 0 0" rpy="0 0 0" />
+        <joint name="astra_joint" type="fixed">
+            <parent link="${parent}" />
+            <child link="astra" />
+            <origin xyz="-0.1 0.3 -0.11" rpy="0 0 0" />
         </joint>
 
     </xacro:macro>
