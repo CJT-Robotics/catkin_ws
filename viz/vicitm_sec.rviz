@@ -58,14 +58,301 @@ Visualization Manager:
       Frame Timeout: 15
       Frames:
         All Enabled: true
+        Base link_preview:
+          Value: true
+        Klammer_HL:
+          Value: true
+        Klammer_HLM:
+          Value: true
+        Klammer_HR:
+          Value: true
+        Klammer_HRM:
+          Value: true
+        Klammer_VL:
+          Value: true
+        Klammer_VLM:
+          Value: true
+        Klammer_VR:
+          Value: true
+        Klammer_VRM:
+          Value: true
+        QL_HLM_O:
+          Value: true
+        QL_HLM_U:
+          Value: true
+        QL_HL_O:
+          Value: true
+        QL_HL_U:
+          Value: true
+        QL_HRM_O:
+          Value: true
+        QL_HRM_U:
+          Value: true
+        QL_HR_O:
+          Value: true
+        QL_HR_U:
+          Value: true
+        QL_VLM_O:
+          Value: true
+        QL_VLM_U:
+          Value: true
+        QL_VL_O:
+          Value: true
+        QL_VL_U:
+          Value: true
+        QL_VRM_O:
+          Value: true
+        QL_VRM_U:
+          Value: true
+        QL_VR_O:
+          Value: true
+        QL_VR_U:
+          Value: true
+        Rad_HL:
+          Value: true
+        Rad_HLM:
+          Value: true
+        Rad_HR:
+          Value: true
+        Rad_HRM:
+          Value: true
+        Rad_VL:
+          Value: true
+        Rad_VLM:
+          Value: true
+        Rad_VR:
+          Value: true
+        Rad_VRM:
+          Value: true
+        arm_1_waist_base:
+          Value: true
+        arm_1_waist_base_fixed_preview:
+          Value: true
+        arm_1_waist_joint_preview:
+          Value: true
+        arm_1_waist_link:
+          Value: true
+        arm_1_waist_top:
+          Value: true
+        arm_1_waist_top_fixed_preview:
+          Value: true
+        arm_2_shoulder_base:
+          Value: true
+        arm_2_shoulder_base_fixed_preview:
+          Value: true
+        arm_2_shoulder_joint_preview:
+          Value: true
+        arm_2_shoulder_link:
+          Value: true
+        arm_2_shoulder_top:
+          Value: true
+        arm_2_shoulder_top_fixed_preview:
+          Value: true
+        arm_3_elbow_base:
+          Value: true
+        arm_3_elbow_base_fixed_preview:
+          Value: true
+        arm_3_elbow_joint_preview:
+          Value: true
+        arm_3_elbow_link:
+          Value: true
+        arm_3_elbow_top:
+          Value: true
+        arm_3_elbow_top_fixed_preview:
+          Value: true
+        arm_4_wrist_base:
+          Value: true
+        arm_4_wrist_base_fixed_preview:
+          Value: true
+        arm_4_wrist_joint_preview:
+          Value: true
+        arm_4_wrist_link:
+          Value: true
+        arm_4_wrist_top:
+          Value: true
+        arm_4_wrist_top_fixed_preview:
+          Value: true
+        arm_5_yawpitch_base:
+          Value: true
+        arm_5_yawpitch_base_fixed_preview:
+          Value: true
+        arm_5_yawpitch_joint_preview:
+          Value: true
+        arm_5_yawpitch_link:
+          Value: true
+        arm_5_yawpitch_top:
+          Value: true
+        arm_5_yawpitch_top_fixed_preview:
+          Value: true
+        arm_6_roll_base:
+          Value: true
+        arm_6_roll_base_fixed_preview:
+          Value: true
+        arm_6_roll_joint_preview:
+          Value: true
+        arm_6_roll_link:
+          Value: true
+        arm_6_roll_top:
+          Value: true
+        arm_6_roll_top_fixed_preview:
+          Value: true
+        arm_7_gripper_base_1:
+          Value: true
+        arm_7_gripper_base_2:
+          Value: true
+        arm_7_gripper_link_1:
+          Value: true
+        arm_7_gripper_link_2:
+          Value: true
+        arm_7_gripper_top_1:
+          Value: true
+        arm_7_gripper_top_2:
+          Value: true
+        astra:
+          Value: true
+        base_footprint:
+          Value: true
+        base_link:
+          Value: true
+        body:
+          Value: true
+        camera_init:
+          Value: true
+        camera_top_link:
+          Value: true
+        livox_frame:
+          Value: true
+        magnetometer_link:
+          Value: true
+        map:
+          Value: true
+        mic_frame:
+          Value: true
+        sensor_head_plate:
+          Value: true
+        thermal_camera_link:
+          Value: true
       Marker Alpha: 1
       Marker Scale: 1
       Name: TF
       Show Arrows: true
       Show Axes: true
-      Show Names: true
+      Show Names: false
       Tree:
-        {}
+        map:
+          camera_init:
+            base_footprint:
+              base_link:
+                Base link_preview:
+                  arm_1_waist_base_fixed_preview:
+                    arm_1_waist_joint_preview:
+                      arm_1_waist_top_fixed_preview:
+                        arm_2_shoulder_base_fixed_preview:
+                          arm_2_shoulder_joint_preview:
+                            arm_2_shoulder_top_fixed_preview:
+                              arm_3_elbow_base_fixed_preview:
+                                arm_3_elbow_joint_preview:
+                                  arm_3_elbow_top_fixed_preview:
+                                    arm_4_wrist_base_fixed_preview:
+                                      arm_4_wrist_joint_preview:
+                                        arm_4_wrist_top_fixed_preview:
+                                          arm_5_yawpitch_base_fixed_preview:
+                                            arm_5_yawpitch_joint_preview:
+                                              arm_5_yawpitch_top_fixed_preview:
+                                                arm_6_roll_base_fixed_preview:
+                                                  arm_6_roll_joint_preview:
+                                                    arm_6_roll_top_fixed_preview:
+                                                      {}
+                QL_HLM_O:
+                  {}
+                QL_HLM_U:
+                  Klammer_HLM:
+                    Rad_HLM:
+                      {}
+                QL_HL_O:
+                  {}
+                QL_HL_U:
+                  Klammer_HL:
+                    Rad_HL:
+                      {}
+                QL_HRM_O:
+                  {}
+                QL_HRM_U:
+                  Klammer_HRM:
+                    Rad_HRM:
+                      {}
+                QL_HR_O:
+                  {}
+                QL_HR_U:
+                  Klammer_HR:
+                    Rad_HR:
+                      {}
+                QL_VLM_O:
+                  {}
+                QL_VLM_U:
+                  Klammer_VLM:
+                    Rad_VLM:
+                      {}
+                QL_VL_O:
+                  {}
+                QL_VL_U:
+                  Klammer_VL:
+                    Rad_VL:
+                      {}
+                QL_VRM_O:
+                  {}
+                QL_VRM_U:
+                  Klammer_VRM:
+                    Rad_VRM:
+                      {}
+                QL_VR_O:
+                  {}
+                QL_VR_U:
+                  Klammer_VR:
+                    Rad_VR:
+                      {}
+                arm_1_waist_base:
+                  arm_1_waist_link:
+                    arm_1_waist_top:
+                      arm_2_shoulder_base:
+                        arm_2_shoulder_link:
+                          arm_2_shoulder_top:
+                            arm_3_elbow_base:
+                              arm_3_elbow_link:
+                                arm_3_elbow_top:
+                                  arm_4_wrist_base:
+                                    arm_4_wrist_link:
+                                      arm_4_wrist_top:
+                                        arm_5_yawpitch_base:
+                                          arm_5_yawpitch_link:
+                                            arm_5_yawpitch_top:
+                                              arm_6_roll_base:
+                                                arm_6_roll_link:
+                                                  arm_6_roll_top:
+                                                    {}
+                                                  arm_7_gripper_base_1:
+                                                    arm_7_gripper_link_1:
+                                                      arm_7_gripper_top_1:
+                                                        {}
+                                                  arm_7_gripper_base_2:
+                                                    arm_7_gripper_link_2:
+                                                      arm_7_gripper_top_2:
+                                                        {}
+                                                  sensor_head_plate:
+                                                    camera_top_link:
+                                                      {}
+                                                    magnetometer_link:
+                                                      {}
+                                                    mic_frame:
+                                                      {}
+                                                    thermal_camera_link:
+                                                      {}
+                astra:
+                  {}
+                livox_frame:
+                  {}
+            body:
+              {}
       Update Interval: 0
       Value: true
     - Class: rviz/InteractiveMarkers
@@ -446,11 +733,11 @@ Visualization Manager:
     Saved: ~
 Window Geometry:
   Displays:
-    collapsed: false
+    collapsed: true
   Height: 951
-  Hide Left Dock: false
+  Hide Left Dock: true
   Hide Right Dock: true
-  QMainWindow State: 000000ff00000000fd0000000400000000000001560000035dfc0200000008fb0000001200530065006c0065006300740069006f006e00000001e10000009b0000005c00fffffffb0000001e0054006f006f006c002000500072006f007000650072007400690065007302000001ed000001df00000185000000a3fb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb000000100044006900730070006c006100790073010000003d0000035d000000c900fffffffb0000002000730065006c0065006300740069006f006e00200062007500660066006500720200000138000000aa0000023a00000294fb00000014005700690064006500530074006500720065006f02000000e6000000d2000003ee0000030bfb0000000c004b0069006e0065006300740200000186000001060000030c00000261000000010000010f0000035dfc0200000003fb0000001e0054006f006f006c002000500072006f00700065007200740069006500730100000041000000780000000000000000fb0000000a00560069006500770073000000003d0000035d000000a400fffffffb0000001200530065006c0065006300740069006f006e010000025a000000b200000000000000000000000200000490000000a9fc0100000001fb0000000a00560069006500770073030000004e00000080000002e10000019700000003000003bc0000003efc0100000002fb0000000800540069006d00650000000000000003bc0000041800fffffffb0000000800540069006d00650100000000000004500000000000000000000001700000035d00000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  QMainWindow State: 000000ff00000000fd0000000400000000000001560000035dfc0200000008fb0000001200530065006c0065006300740069006f006e00000001e10000009b0000005c00fffffffb0000001e0054006f006f006c002000500072006f007000650072007400690065007302000001ed000001df00000185000000a3fb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb000000100044006900730070006c006100790073000000003d0000035d000000c900fffffffb0000002000730065006c0065006300740069006f006e00200062007500660066006500720200000138000000aa0000023a00000294fb00000014005700690064006500530074006500720065006f02000000e6000000d2000003ee0000030bfb0000000c004b0069006e0065006300740200000186000001060000030c00000261000000010000010f0000035dfc0200000003fb0000001e0054006f006f006c002000500072006f00700065007200740069006500730100000041000000780000000000000000fb0000000a00560069006500770073000000003d0000035d000000a400fffffffb0000001200530065006c0065006300740069006f006e010000025a000000b200000000000000000000000200000490000000a9fc0100000001fb0000000a00560069006500770073030000004e00000080000002e10000019700000003000003bc0000003efc0100000002fb0000000800540069006d00650000000000000003bc000003bc00fffffffb0000000800540069006d00650100000000000004500000000000000000000003880000035d00000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
   Selection:
     collapsed: false
   Time:
@@ -459,6 +746,6 @@ Window Geometry:
     collapsed: false
   Views:
     collapsed: true
-  Width: 716
+  Width: 904
   X: 0
   Y: 21

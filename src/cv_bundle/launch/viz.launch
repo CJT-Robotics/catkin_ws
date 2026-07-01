@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<launch>
+    <arg name="camera_topic_1" default="/rtp/camera/image_raw/rear_cam" />
+    <arg name="camera_id_1" default="1" />
+    <arg name="cv_msg_topic" default="cv_bundle" />
+
+    <node name="viz_node_cam_$(arg camera_id_1)" pkg="cv_visualizer" type="visualizer.py" output="screen">
+        <param name="camera_id" value="$(arg camera_id_1)" />
+        <remap from="input_image" to="$(arg camera_topic_1)" />
+        <remap from="input_cv_data" to="$(arg cv_msg_topic)" />
+
+        <rosparam param="quad_pt1">[0.4, 0.1]</rosparam>
+        <rosparam param="quad_pt2">[0.8, 0.1]</rosparam>
+        <rosparam param="quad_pt3">[0.8, 0.5]</rosparam>
+        <rosparam param="quad_pt4">[0.4, 0.5]</rosparam>
+    </node>
+
+    <arg name="camera_topic_0" default="/rtp/camera/image_raw/front_cam" />
+    <arg name="camera_id_0" default="0" />
+
+    <node name="viz_node_cam_$(arg camera_id_0)" pkg="cv_visualizer" type="visualizer.py" output="screen">
+        <param name="camera_id" value="$(arg camera_id_0)" />
+        <remap from="input_image" to="$(arg camera_topic_0)" />
+        <remap from="input_cv_data" to="$(arg cv_msg_topic)" />
+    </node>
+</launch>
+
