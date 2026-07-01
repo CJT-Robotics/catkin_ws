@@ -51,7 +51,7 @@ dynamixels:
       feedforward_2nd_gain: 0
     arm_2_shoulder_joint:
       max_position_limit: 4.4009
-      min_position_limit: 1.5442
+      min_position_limit: 1.5109
       profile_acceleration: 15
       profile_velocity: 15
       position_p_gain: 800
