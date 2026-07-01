@@ -1,0 +1,22 @@
+tower1_command_topic: /cjt/camera_tower/tower1_yaw_joint_position_controller/command
+tower2_command_topic: /cjt/camera_tower/tower2_pitch_joint_position_controller/command
+
+axis_joint0: 4
+axis_joint1: 5
+
+button_joint2_dec: 4
+button_joint2_inc: 5
+
+speed: 0.8
+joint2_speed: 0.8
+
+joint0_min: 0.0
+joint0_max: 3.2
+joint1_min: 0.3
+joint1_max: 2.5
+
+rate_hz: 50.0
+joint0_start: 0.0
+joint1_start: 1.83
+
+deadband: 0.05

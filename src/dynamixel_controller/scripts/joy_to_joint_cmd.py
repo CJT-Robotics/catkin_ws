@@ -133,10 +133,11 @@ class JoyToJointCmd:
 
             # Publish commands
             self.pub0.publish(Float64(self.j0))
-            rospy.loginfo("Publishing joint0: %f", self.j0)
             self.pub1.publish(Float64(self.j1))
+            # self.pub2.publish(Float64(self.j2))
+
+            # rospy.loginfo("Publishing joint0: %f", self.j0)
             # rospy.loginfo("Publishing joint1: %f", self.j1)
-            self.pub2.publish(Float64(self.j2))
             # rospy.loginfo("Publishing joint2: %f", self.j2)
 
             rospy.loginfo_throttle(1.0,
