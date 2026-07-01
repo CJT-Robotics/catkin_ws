@@ -43,7 +43,7 @@ dynamixels:
   write_registers:
     arm_1_waist_joint:
       profile_acceleration: 30
-      profile_velocity: 20
+      profile_velocity: 30
       position_p_gain: 800
       position_i_gain: 0
       position_d_gain: 0
@@ -52,9 +52,9 @@ dynamixels:
     arm_2_shoulder_joint:
       max_position_limit: 4.4009
       min_position_limit: 1.5109
-      profile_acceleration: 15
+      profile_acceleration: 5
       profile_velocity: 15
-      position_p_gain: 800
+      position_p_gain: 340
       position_i_gain: 0
       position_d_gain: 0
       feedforward_1st_gain: 0
@@ -62,7 +62,7 @@ dynamixels:
     arm_3_elbow_joint:  
       max_position_limit: 4.5414
       min_position_limit: 1.6152
-      profile_acceleration: 15
+      profile_acceleration: 5
       profile_velocity: 15
       position_p_gain: 800
       position_i_gain: 0
