@@ -1,0 +1,182 @@
+{
+  "keys": {},
+  "groups": {
+    "mainwindow": {
+      "keys": {
+        "geometry": {
+          "repr(QByteArray.hex)": "QtCore.QByteArray(b'01d9d0cb00030000000007800000000000000eff00000437000007800000002500000eff0000043700000001000000000780000007800000002500000eff00000437')",
+          "type": "repr(QByteArray.hex)",
+          "pretty-print": "           7   %   7        %   7"
+        },
+        "state": {
+          "repr(QByteArray.hex)": "QtCore.QByteArray(b'000000ff00000000fd000000010000000300000780000003e7fc0100000006fb00000076006d00610067006e00650074006f006d0065007400650072005f00760069007300750061006c0069007a00650072005f0070006c007500670069006e005f005f004d00610067006e00650074006f006d006500740065007200560069007300750061006c0069007a00650072005f005f0031005f005f0100000000000001240000000000000000fc000000000000017b0000000000fffffffa000000000100000003fb00000076006d00610067006e00650074006f006d0065007400650072005f00760069007300750061006c0069007a00650072005f0070006c007500670069006e005f005f004d00610067006e00650074006f006d006500740065007200560069007300750061006c0069007a00650072005f005f0032005f005f0100000000ffffffff0000000000000000fb0000004e006d0075006c007400690061007500640069006f005f007400720061006e0073006d00690074005f005f004f00700065007200610074006f00720041007500640069006f005f005f0031005f005f0100000000ffffffff0000000000000000fb0000004e00720065006c00610079005f0063006f006e00740072006f006c005f0070006c007500670069006e005f005f00520065006c006100790043006f006e00740072006f006c005f005f0031005f005f0100000000000001e80000000000000000fb0000004e00720065006c00610079005f0063006f006e00740072006f006c005f0070006c007500670069006e005f005f00520065006c006100790043006f006e00740072006f006c005f005f0032005f005f010000010b000000fd0000000000000000fc00000000000007800000035e00fffffffc0200000002fb0000005a007200710074005f0069006d006100670065005f0076006900650077005f005f0049006d0061006700650056006900650077005f005f0033005f005f0049006d00610067006500560069006500770057006900640067006500740100000016000001e60000000000000000fc00000016000003e7000000aa00fffffffc0100000002fb0000005a007200710074005f0069006d006100670065005f0076006900650077005f005f0049006d0061006700650056006900650077005f005f0031005f005f0049006d0061006700650056006900650077005700690064006700650074010000000000000385000001ac00fffffffb0000005a007200710074005f0069006d006100670065005f0076006900650077005f005f0049006d0061006700650056006900650077005f005f0032005f005f0049006d0061006700650056006900650077005700690064006700650074010000038b000003f5000001ac00fffffffb00000026007200710074005f007200760069007a005f005f005200560069007a005f005f0031005f005f01000002130000056d0000000000000000fc00000472000002d60000000000fffffffc0200000002fb00000072007200710074005f006a006f0069006e0074005f006d006f006e00690074006f0072005f005f004a006f0069006e00740020004d006f006e00690074006f0072005f005f0031005f005f006a006f0069006e0074005f006d006f006e00690074006f0072005f0077006900640067006500740100000016000002350000000000000000fb00000072006d0061006e006900700075006c00610074006f0072005f0063006f006e00740072006f006c005f0070006c007500670069006e005f005f004d0061006e006900700075006c00610074006f00720043006f006e00740072006f006c0050006c007500670069006e005f005f0031005f005f0100000251000001910000000000000000000007800000000000000004000000040000000800000008fc00000001000000030000000100000036004d0069006e0069006d0069007a006500640044006f0063006b00570069006400670065007400730054006f006f006c0062006100720000000000ffffffff0000000000000000')",
+          "type": "repr(QByteArray.hex)",
+          "pretty-print": "                 vmagnetometer_visualizer_plugin__MagnetometerVisualizer__1__            {                                                                                                                                                                                                                                                  Zrqt_image_view__ImageView__3__ImageViewWidget                                                                                                                                                             m                 rrqt_joint_monitor__Joint Monitor__1__joint_monitor_widget          rmanipulator_control_plugin__ManipulatorControlPlugin__1__                            6MinimizedDockWidgetsToolbar        "
+        }
+      },
+      "groups": {
+        "toolbar_areas": {
+          "keys": {
+            "MinimizedDockWidgetsToolbar": {
+              "repr": "8",
+              "type": "repr"
+            }
+          },
+          "groups": {}
+        }
+      }
+    },
+    "pluginmanager": {
+      "keys": {
+        "running-plugins": {
+          "repr": "{'rqt_image_view/ImageView': [1, 2]}",
+          "type": "repr"
+        }
+      },
+      "groups": {
+        "plugin__rqt_image_view__ImageView__1": {
+          "keys": {},
+          "groups": {
+            "dock_widget__ImageViewWidget": {
+              "keys": {
+                "dock_widget_title": {
+                  "repr": "'camera_front'",
+                  "type": "repr"
+                },
+                "dockable": {
+                  "repr": "True",
+                  "type": "repr"
+                },
+                "parent": {
+                  "repr": "None",
+                  "type": "repr"
+                }
+              },
+              "groups": {}
+            },
+            "plugin": {
+              "keys": {
+                "color_scheme": {
+                  "repr": "3",
+                  "type": "repr"
+                },
+                "dynamic_range": {
+                  "repr": "False",
+                  "type": "repr"
+                },
+                "max_range": {
+                  "repr": "10.0",
+                  "type": "repr"
+                },
+                "mouse_pub_topic": {
+                  "repr": "''",
+                  "type": "repr"
+                },
+                "num_gridlines": {
+                  "repr": "0",
+                  "type": "repr"
+                },
+                "publish_click_location": {
+                  "repr": "False",
+                  "type": "repr"
+                },
+                "rotate": {
+                  "repr": "0",
+                  "type": "repr"
+                },
+                "smooth_image": {
+                  "repr": "False",
+                  "type": "repr"
+                },
+                "toolbar_hidden": {
+                  "repr": "False",
+                  "type": "repr"
+                },
+                "topic": {
+                  "repr": "''",
+                  "type": "repr"
+                },
+                "zoom1": {
+                  "repr": "False",
+                  "type": "repr"
+                }
+              },
+              "groups": {}
+            }
+          }
+        },
+        "plugin__rqt_image_view__ImageView__2": {
+          "keys": {},
+          "groups": {
+            "dock_widget__ImageViewWidget": {
+              "keys": {
+                "dock_widget_title": {
+                  "repr": "'camera_arm'",
+                  "type": "repr"
+                },
+                "dockable": {
+                  "repr": "True",
+                  "type": "repr"
+                },
+                "parent": {
+                  "repr": "None",
+                  "type": "repr"
+                }
+              },
+              "groups": {}
+            },
+            "plugin": {
+              "keys": {
+                "color_scheme": {
+                  "repr": "3",
+                  "type": "repr"
+                },
+                "dynamic_range": {
+                  "repr": "False",
+                  "type": "repr"
+                },
+                "max_range": {
+                  "repr": "10.0",
+                  "type": "repr"
+                },
+                "mouse_pub_topic": {
+                  "repr": "''",
+                  "type": "repr"
+                },
+                "num_gridlines": {
+                  "repr": "0",
+                  "type": "repr"
+                },
+                "publish_click_location": {
+                  "repr": "False",
+                  "type": "repr"
+                },
+                "rotate": {
+                  "repr": "0",
+                  "type": "repr"
+                },
+                "smooth_image": {
+                  "repr": "False",
+                  "type": "repr"
+                },
+                "toolbar_hidden": {
+                  "repr": "False",
+                  "type": "repr"
+                },
+                "topic": {
+                  "repr": "''",
+                  "type": "repr"
+                },
+                "zoom1": {
+                  "repr": "False",
+                  "type": "repr"
+                }
+              },
+              "groups": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}
