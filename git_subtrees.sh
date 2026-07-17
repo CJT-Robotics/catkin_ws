@@ -16,6 +16,7 @@ declare -A subtrees=(
     ["src/libseek-thermal"]="git@github.com:CJT-Robotics/libseek-thermal.git|master"
     ["src/livox_ros_driver2"]="git@github.com:CJT-Robotics/livox_ros_driver2.git|master"
     ["src/magnetometer"]="git@github.com:CJT-Robotics/magnetometer.git|master"
+    ["src/map_viz"]="git@github.com:CJT-Robotics/map_viz.git|master"
     ["src/multiaudio_transmit"]="git@github.com:CJT-Robotics/multiaudio_transmit.git|ros_noetic_robot"
     ["src/relay_control"]="git@github.com:CJT-Robotics/relay_control.git|master"
     ["src/robotworkshop"]="git@github.com:CJT-Robotics/robotworkshop.git|master"
