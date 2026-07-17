@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- 1. Deine manuell geforderten Nodes -->
+  <node pkg="ps4_control" type="ps4_bridge.py" name="ps4_bridge" output="screen" />
+  <node pkg="estop_bridge" type="estop_bridge.py" name="estop_bridge" output="screen" />
+  <node pkg="relay_control" type="relay_node.py" name="relay_node" output="screen" />
+
+  <!-- 2. DS4 Driver Setup -->
+  <arg name="addr" default="" />
+  <arg name="use_standard_msgs" default="false" />
+  <arg name="autorepeat_rate" default="0" if="$(arg use_standard_msgs)" />
+
+  <node pkg="ds4_driver" type="ds4_driver_node.py" name="ds4_driver" output="screen" >
+    <rosparam command="load" file="$(find ds4_driver)/config/params.yaml" />
+    <param name="device_addr" value="$(arg addr)" />
+    <param name="use_standard_msgs" value="$(arg use_standard_msgs)" />
+    <param name="autorepeat_rate" value="$(arg autorepeat_rate)" if="$(arg use_standard_msgs)" />
+  </node>
+
+  <node pkg="tf2_ros" type="static_transform_publisher" name="ds4_to_imu"
+    args="0 0.05 -0.01 -1.5707 0 1.5707 ds4 ds4_imu" />
+
+  <!-- 3. Robot Description & IK -->
+  <arg name="lidar" default="true" />
+  <arg name="camera" default="false" />
+  <arg name="arm" default="true" />
+  <arg name="model" default="$(find error404_description)/urdf/robot.urdf.xacro"/>
+
+  <param name="robot_description" 
+         command="$(find xacro)/xacro '$(arg model)' 
+                  load_lidar:=$(arg lidar) 
+                  load_camera_gimbal:=$(arg camera) 
+                  load_arm:=$(arg arm)" />
+
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" output="screen">
+    <param name="publish_frequency" type="double" value="50.0" />
+  </node>
+
+  <node name="arm_ik_sim" pkg="ik_viz" type="ik_node.py" output="screen" />
+
+  <!-- 4. Joint Offsets -->
+  <include file="$(find joint_state_offset)/launch/joint_state_offset.launch" />
+  <include file="$(find joint_state_offset)/launch/joint_state_to_commands.launch" />
+
+  <!-- 5. Skid Steering & Hardware Controllers -->
+  <node pkg="skid_steering" type="skid_steering_node" name="skid_steering_node" output="screen">
+     <param name="track"         value="0.235"/>
+     <param name="wheelBase"     value="0.32"/>
+     <param name="wheelDiameter" value="0.12"/>
+     <param name="canInterface"  value="slcan0"/>
+     <param name="frequencyScale" value="50"/>
+     <param name="maxPulseWidth"  value="127"/>
+     <param name="inputWeight"    value="0.8"/>
+     
+     <param name="gearRatio"     value="86.0"/>
+     <param name="encoderRatio"  value="2048.0"/>
+     <param name="rpmMax"        value="120.0"/>
+
+     <!-- Channel assignments -->
+     <param name="idFrontLeft"   value="3"/> <param name="chFrontLeft"   value="1"/>
+     <param name="idFrontRight"  value="0"/> <param name="chFrontRight"  value="1"/>
+     <param name="idCenterFrontLeft"  value="2"/> <param name="chCenterFrontLeft"  value="1"/>
+     <param name="idCenterFrontRight" value="1"/> <param name="chCenterFrontRight" value="1"/>
+     <param name="idCenterRearLeft"  value="2"/> <param name="chCenterRearLeft"  value="0"/>
+     <param name="idCenterRearRight" value="1"/> <param name="chCenterRearRight" value="0"/>
+     <param name="idRearLeft"    value="3"/> <param name="chRearLeft"    value="0"/>
+     <param name="idRearRight"   value="0"/> <param name="chRearRight"   value="0"/>
+     
+     <param name="direction"     value="1"/>
+     <param name="invertEnc"     value="1"/>
+     
+     <param name="kp"            value="3.0"/>
+     <param name="ki"            value="200.0"/>
+     <param name="kd"            value="0.0"/>
+     <param name="antiWindup"    value="1"/>
+  </node>
+
+  <include file="$(find dynamixel_ros_control)/launch/arm.launch" />
+  <include file="$(find dynamixel_controller)/launch/cam_mount.launch" />
+</launch>

@@ -1,0 +1,52 @@
+<launch>
+    <arg name="team"    default="CJT-Robotics" />
+    <arg name="mission" default="Prelims" />
+    <arg name="year"    default="2026" />
+    <arg name="offset"  default="0.3" />
+    <arg name="path"    default="$(find cjt_mapper)/maps/" />
+
+    <node pkg="cjt_mapper" type="cjt_mapper_node" name="cjt_mapper_node" output="screen">
+        <param name="team_name"         type="string" value="$(arg team)" />
+        <param name="mission"           type="string" value="$(arg mission)" />
+        <param name="year"              type="string" value="$(arg year)" />
+        <param name="robot_front_offset" type="double" value="$(arg offset)" />
+        <param name="log_dir"           type="string" value="$(arg path)" />
+        <param name="filename_pattern"  type="string" value="RoboCup[year]-[teamname]-[mission]-[timestamp]" />
+    </node>
+
+    <node pkg="octomap_server" type="octomap_server_node" name="octomap_server">
+        <param name="resolution" value="0.05" />
+        <param name="frame_id" type="string" value="map" />
+        <param name="base_frame_id" type="string" value="base_link" />
+        
+        <param name="filter_ground" value="false" />
+
+        <param name="latch" value="true" />
+        <param name="filter_speckles" value="true" />
+        
+        <param name="occupancy_min_z" value="0.25" /> 
+        <param name="occupancy_max_z" value="1.25" />
+        <param name="sensor_model/max_range" value="25.0" />
+        
+        <remap from="cloud_in" to="/cloud_registered" />
+        <remap from="projected_map" to="/map" />
+    </node>
+
+    <node pkg="hector_geotiff" type="geotiff_node" name="hector_geotiff_node" output="screen" launch-prefix="nice -n 15">
+        <remap from="map" to="/map" />
+        <param name="map_file_path" type="string" value="$(arg path)" />
+        <param name="map_file_base_name" type="string" value="RoboCup_CJT" />
+        <param name="geotiff_save_period" type="double" value="0" />
+        <remap from="syscommand" to="/cjt/syscommand" />
+        <param name="plugins" type="string" value="hector_geotiff_plugins/TrajectoryMapWriter" />
+    </node>
+
+    <node pkg="cjt_mapper" type="map_service_bridge.py" name="map_service_bridge" output="screen" />
+
+    <node pkg="hector_trajectory_server" type="hector_trajectory_server" name="hector_trajectory_server" output="screen">
+        <param name="target_frame_name" type="string" value="map" />
+        <param name="source_frame_name" type="string" value="base_link" />
+        <param name="trajectory_update_rate" type="double" value="5" />
+        <param name="trajectory_publish_rate" type="double" value="5" />
+    </node>
+</launch>

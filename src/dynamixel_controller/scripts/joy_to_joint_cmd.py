@@ -7,16 +7,16 @@ class JoyToJointCmd:
     def __init__(self):
         # Command topics
         self.joint0_topic = rospy.get_param(
-            "~joint0_command_topic",
-            "/cjt/arm_control/joint_0_position_controller/command",
+            "~tower1_command_topic",
+            "/cjt/camera_tower/tower1_yaw_joint_position_controller/command",
         )
         self.joint1_topic = rospy.get_param(
-            "~joint1_command_topic",
-            "/cjt/arm_control/joint_1_position_controller/command",
+            "~tower2_command_topic",
+            "/cjt/camera_tower/tower2_pitch_joint_position_controller/command",
         )
         self.joint2_topic = rospy.get_param(
-            "~joint2_command_topic",
-            "/cjt/arm_control/joint_2_position_controller/command",
+            "~tower3_command_topic",
+            "/cjt/camera_tower/tower3_roll_joint_position_controller/command",
         )
 
         # Which joystick axes control joint0 and joint1
@@ -134,7 +134,15 @@ class JoyToJointCmd:
             # Publish commands
             self.pub0.publish(Float64(self.j0))
             self.pub1.publish(Float64(self.j1))
-            self.pub2.publish(Float64(self.j2))
+            # self.pub2.publish(Float64(self.j2))
+
+            # rospy.loginfo("Publishing joint0: %f", self.j0)
+            # rospy.loginfo("Publishing joint1: %f", self.j1)
+            # rospy.loginfo("Publishing joint2: %f", self.j2)
+
+            rospy.loginfo_throttle(1.0,
+            "connections: %d",  
+            self.pub1.get_num_connections())
 
             rate.sleep()
 

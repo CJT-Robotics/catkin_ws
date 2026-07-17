@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <launch>
-    <arg name="model_h" default="hazmat2026_b.pt" />
+    <arg name="model_h" default="rc26_1.pt" />
     <arg name="use_cuda" default="true" />
     <arg name="min_confidence" default="85" />
     <arg name="camera_topic_1" default="cam_back/image_raw" />

@@ -72,4 +72,6 @@
      </node>
 
      <include file="$(find dynamixel_ros_control)/launch/arm.launch" />
+     <include file="$(find dynamixel_controller)/launch/cam_mount.launch" />
+     
 </launch>

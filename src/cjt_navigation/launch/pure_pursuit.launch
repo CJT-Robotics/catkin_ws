@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<launch>
+
+    <arg name="mode" default="follow" doc="Wähle 'record' zum Aufzeichnen oder 'follow' zum Abfahren" />
+    <arg name="path_file" default="$(find cjt_navigation)/paths/route_1.csv" />
+
+    <node pkg="octomap_server" type="octomap_server_node" name="octomap_server" output="screen">
+        <param name="resolution" value="0.10" />
+        <param name="frame_id" type="string" value="map" />
+        <param name="base_frame_id" type="string" value="base_link" />
+        <param name="filter_ground" value="false" />
+        <param name="sensor_model/max_range" value="20.0" />
+        <param name="occupancy_min_z" value="0.15" />
+        <param name="occupancy_max_z" value="1.0" />
+        <param name="pointcloud_min_z" value="0.0" />
+        <param name="pointcloud_max_z" value="2.0" />
+        <remap from="cloud_in" to="/cloud_registered" />
+    </node>
+
+    <group if="$(eval arg('mode') == 'record')">
+        <node pkg="cjt_navigation" type="path_recorder.py" name="path_recorder" output="screen">
+            <param name="file_path" value="$(arg path_file)" />
+        </node>
+    </group>
+
+    <group if="$(eval arg('mode') == 'follow')">
+        
+        <node pkg="cjt_navigation" type="nav_to_joy_bridge.py" name="nav_to_joy_bridge" output="screen" />
+        
+        <node pkg="cjt_navigation" type="path_follower.py" name="path_follower" output="screen">
+            <param name="file_path" value="$(arg path_file)" />
+        </node>
+        
+    </group>
+
+</launch>

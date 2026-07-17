@@ -102,15 +102,15 @@ class TracIKInteractiveNode:
         self.gripper_angle = 0.0
         self.gripper_speed = 1.0
         self.gripper_min = np.radians(-30.0)
-        self.gripper_max = np.radians(45.0)
+        self.gripper_max = np.radians(85.0)
         
         self.last_gripper_time = rospy.Time.now()
         rospy.Timer(rospy.Duration(0.05), self.gripper_update_cb) 
         # ----------------------------------
 
         # --- Fest definierte Posen (inkl. Greifer) ---
-        self.angles_home   = self.create_angles([0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 100.0)
-        self.angles_middle = self.create_angles([0.0, 35.0, 16.0, 0.0, 0.0, 0.0], 0.0)
+        self.angles_home   = self.create_angles([0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 0.0)
+        self.angles_middle = self.create_angles([0.0, 35.0, 16.0, 0.0, 0.0, 0.0], -30.0)
         self.angles_left   = self.create_angles([140.0, 90.0, 20.0, 0.0, 80.0, 50.0], 100.0)
         self.angles_right  = self.create_angles([-160.0, 90.0, -50.0, 0.0, -80.0, -50.0], 100.0)
         
@@ -257,7 +257,7 @@ class TracIKInteractiveNode:
         self.target_pub.publish(msg)
 
     def gripper_update_cb(self, event):
-        if not self.current_buttons or self.is_home:
+        if not self.current_buttons:
             return
             
         now = rospy.Time.now()

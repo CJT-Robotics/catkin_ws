@@ -24,13 +24,13 @@ dynamixels:
   write_registers:
     pitch_joint:
       profile_acceleration: 15
-      profile_velocity: 10
+      profile_velocity: 400
       position_p_gain: 800
       position_i_gain: 0
       position_d_gain: 0
     yaw_joint:
       profile_acceleration: 15
-      profile_velocity: 10
+      profile_velocity: 400
       position_p_gain: 800
       position_i_gain: 0
       position_d_gain: 0

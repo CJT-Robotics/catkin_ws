@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<launch>
+
+        <node pkg="octomap_server" type="octomap_server_node" name="octomap_server" output="screen">
+            <param name="resolution" value="0.10" />
+            <param name="frame_id" type="string" value="map" />
+            <param name="base_frame_id" type="string" value="base_link" />
+            <param name="filter_ground" value="false" />
+            
+            <param name="sensor_model/max_range" value="20.0" />
+            <param name="occupancy_min_z" value="0.15" />
+            <param name="occupancy_max_z" value="1.0" />
+            <param name="pointcloud_min_z" value="0.0" />
+            <param name="pointcloud_max_z" value="2.0" />
+
+            <remap from="cloud_in" to="/cloud_registered" />
+        </node>
+
+        <node pkg="move_base" type="move_base" respawn="false" name="move_base" output="screen">
+            <param name="controller_frequency" value="5.0" />
+            <param name="planner_frequency" value="1.0" />
+            <param name="planner_patience" value="1.0" />
+            <param name="controller_patience" value="1.0" />
+            <param name="clearing_rotation_allowed" value="false" />
+
+            <rosparam file="$(find cjt_navigation)/config/costmap_common_params.yaml" command="load" ns="global_costmap" />
+            <rosparam file="$(find cjt_navigation)/config/costmap_common_params.yaml" command="load" ns="local_costmap" />
+            <rosparam file="$(find cjt_navigation)/config/local_costmap_params.yaml" command="load" />
+            <rosparam file="$(find cjt_navigation)/config/global_costmap_params.yaml" command="load" />
+            
+            <param name="base_local_planner" value="teb_local_planner/TebLocalPlannerROS" />
+        </node>
+
+        <node pkg="cjt_navigation" type="nav_to_joy_bridge.py" name="nav_to_joy_bridge" output="screen" />
+
+</launch>
